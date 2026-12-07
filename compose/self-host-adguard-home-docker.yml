@@ -1,0 +1,23 @@
+services:
+  adguardhome:
+    image: adguard/adguardhome:latest
+    container_name: adguardhome
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - adguard_work:/opt/adguardhome/work
+      - adguard_conf:/opt/adguardhome/conf
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "127.0.0.1:3000:3000/tcp"
+    healthcheck:
+      test: ["CMD", "/opt/adguardhome/AdGuardHome", "--version"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  adguard_work:
+  adguard_conf:

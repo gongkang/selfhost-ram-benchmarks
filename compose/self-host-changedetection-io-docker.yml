@@ -1,0 +1,23 @@
+services:
+  changedetection:
+    image: ghcr.io/dgtlmoon/changedetection.io:latest
+    container_name: changedetection
+    hostname: changedetection
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - changedetection-data:/datastore
+    environment:
+      TZ: ${TZ:-UTC}
+      BASE_URL: ${BASE_URL:-http://localhost:5000}
+      LOGGER_LEVEL: ${LOGGER_LEVEL:-INFO}
+      FETCH_WORKERS: ${FETCH_WORKERS:-10}
+      MINIMUM_SECONDS_RECHECK_TIME: ${MINIMUM_SECONDS_RECHECK_TIME:-3}
+      USE_X_SETTINGS: ${USE_X_SETTINGS:-1}
+      USE_X_SETTINGS_TRUSTED_PROXIES: ${USE_X_SETTINGS_TRUSTED_PROXIES:-127.0.0.1,::1}
+      HIDE_REFERER: ${HIDE_REFERER:-true}
+      DISABLE_VERSION_CHECK: ${DISABLE_VERSION_CHECK:-false}
+
+volumes:
+  changedetection-data:

@@ -1,0 +1,78 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CADDY_HTTP_PORT:-18080}:80"
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    depends_on:
+      - vaultwarden
+      - gotify
+      - gatus
+
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${VAULTWARDEN_DOMAIN:-http://vault.local}
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+      PUSH_INSTALLATION_KEY: ${PUSH_INSTALLATION_KEY:-}
+      SIGNUPS_ALLOWED: ${SIGNUPS_ALLOWED:-true}
+      TZ: ${TZ:-UTC}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      ENABLE_WEBSOCKET: "true"
+      IP_HEADER: X-Real-IP
+      IP_HEADER_TRUSTED_PROXIES: local
+    volumes:
+      - vw-data:/data
+
+  gotify:
+    image: gotify/server:latest
+    container_name: gotify
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      GOTIFY_DEFAULTUSER_PASS: ${GOTIFY_DEFAULTUSER_PASS}
+    volumes:
+      - gotify_data:/app/data
+
+  gatus:
+    image: ghcr.io/twin/gatus:stable
+    container_name: gatus
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      GATUS_LOG_LEVEL: ${GATUS_LOG_LEVEL:-INFO}
+      GATUS_CONFIG_PATH: ${GATUS_CONFIG_PATH:-/config/config.yaml}
+    volumes:
+      - gatus-config:/config
+      - gatus-data:/data
+
+configs:
+  caddyfile:
+    content: |
+      {
+        auto_https off
+      }
+
+      http://vault.local {
+        reverse_proxy vaultwarden:80
+      }
+
+      http://push.local {
+        reverse_proxy gotify:80
+      }
+
+      http://status.local {
+        reverse_proxy gatus:8080
+      }
+
+volumes:
+  vw-data:
+  gotify_data:
+  gatus-config:
+  gatus-data:

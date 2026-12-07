@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-wikijs}
+      POSTGRES_USER: ${DB_USER:-wikijs}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - wiki_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-wikijs} -d ${DB_NAME:-wikijs}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  wiki:
+    image: requarks/wiki:2
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_TYPE: postgres
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-wikijs}
+      DB_PASS: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME:-wikijs}
+      TZ: ${TZ:-UTC}
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - wiki_data:/wiki/data
+
+volumes:
+  wiki_db:
+  wiki_data:

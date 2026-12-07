@@ -1,0 +1,48 @@
+services:
+  db_recipes:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    volumes:
+      - recipes_db:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-djangodb}
+      POSTGRES_USER: ${POSTGRES_USER:-djangouser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-djangouser} -d $${POSTGRES_DB:-djangodb}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web_recipes:
+    image: ghcr.io/tandoorrecipes/recipes:latest
+    restart: unless-stopped
+    depends_on:
+      db_recipes:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:80"
+    volumes:
+      - recipes_static:/opt/recipes/staticfiles
+      - recipes_media:/opt/recipes/mediafiles
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      TZ: ${TZ:-UTC}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-*}
+      DB_ENGINE: django.db.backends.postgresql
+      POSTGRES_HOST: db_recipes
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-djangodb}
+      POSTGRES_USER: ${POSTGRES_USER:-djangouser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "test -S /tmp/tandoor.sock && wget -q -O /dev/null http://127.0.0.1:80/"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  recipes_static:
+  recipes_media:
+  recipes_db:

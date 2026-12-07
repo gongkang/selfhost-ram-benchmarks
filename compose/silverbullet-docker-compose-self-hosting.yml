@@ -1,0 +1,15 @@
+services:
+  silverbullet:
+    image: ghcr.io/silverbulletmd/silverbullet:latest
+    container_name: silverbullet
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      TZ: ${TZ:-UTC}
+      SB_USER: ${SB_USER:-}
+    volumes:
+      - silverbullet_data:/data
+
+volumes:
+  silverbullet_data:

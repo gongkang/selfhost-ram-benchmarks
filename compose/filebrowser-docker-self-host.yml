@@ -1,0 +1,48 @@
+services:
+  filebrowser:
+    container_name: filebrowser
+    image: filebrowser/filebrowser:latest
+    restart: unless-stopped
+    networks:
+      - filebrowser
+    ports:
+      - "127.0.0.1:8000:80"
+    volumes:
+      - filebrowser:/database
+      - filebrowser_data:/srv
+    environment:
+      - FB_REDIS_CACHE_URL=redis://default:${REDIS_PASSWORD}@redis:6379
+      - TZ=${TZ:-UTC}
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    container_name: filebrowser-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks:
+      - filebrowser
+    command:
+      - sh
+      - -c
+      - |
+        cat > /tmp/users.acl <<ACL
+        user default on >${REDIS_PASSWORD} ~* +@all
+        ACL
+        redis-server --aclfile /tmp/users.acl
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a ${REDIS_PASSWORD} ping | grep -q PONG"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+networks:
+  filebrowser:
+
+volumes:
+  filebrowser:
+  filebrowser_data:
+  redis:

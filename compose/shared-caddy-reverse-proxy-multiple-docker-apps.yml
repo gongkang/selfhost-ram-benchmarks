@@ -1,0 +1,80 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CADDY_HTTP_PORT:-18080}:80"
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - proxy_net
+
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: http://${VAULT_HOST:-vault.local}
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+      PUSH_INSTALLATION_KEY: ${PUSH_INSTALLATION_KEY}
+      SIGNUPS_ALLOWED: ${SIGNUPS_ALLOWED:-true}
+      TZ: ${TZ:-UTC}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      ENABLE_WEBSOCKET: "true"
+      IP_HEADER: X-Real-IP
+      IP_HEADER_TRUSTED_PROXIES: local
+    volumes:
+      - vw_data:/data
+    networks:
+      - proxy_net
+
+  memos:
+    image: neosmemo/memos:${MEMOS_TAG:-stable}
+    container_name: memos
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - memos_data:/var/opt/memos
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:
+  vw_data:
+  memos_data:
+
+configs:
+  caddyfile:
+    content: |
+      {
+        auto_https off
+      }
+
+      (security_headers) {
+        header {
+          X-Content-Type-Options nosniff
+          Referrer-Policy strict-origin-when-cross-origin
+          X-Frame-Options DENY
+        }
+      }
+
+      http://vault.local {
+        import security_headers
+        reverse_proxy vaultwarden:80
+      }
+
+      http://memos.local {
+        import security_headers
+        reverse_proxy memos:5230
+      }

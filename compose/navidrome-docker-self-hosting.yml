@@ -1,0 +1,29 @@
+services:
+  navidrome:
+    image: navidrome/navidrome:latest
+    container_name: navidrome
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${ND_PORT:-4533}:4533"
+    environment:
+      ND_MUSICFOLDER: ${ND_MUSICFOLDER:-/music}
+      ND_PORT: 4533
+      ND_LOGLEVEL: ${ND_LOGLEVEL:-info}
+      ND_SESSIONTIMEOUT: ${ND_SESSIONTIMEOUT:-24h}
+      ND_SCANSCHEDULE: ${ND_SCANSCHEDULE:-1h}
+      ND_BASEURL: ${ND_BASEURL:-}
+      ND_SESSION_SECRET: ${ND_SESSION_SECRET}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - navidrome_data:/data
+      - navidrome_music:/music:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4533/ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  navidrome_data:
+  navidrome_music:

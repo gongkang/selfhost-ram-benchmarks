@@ -1,0 +1,51 @@
+services:
+  vikunja_init:
+    image: busybox:1.36
+    command: ["sh", "-c", "chown -R 1000:1000 /app/vikunja/files /db"]
+    volumes:
+      - vikunja_files:/app/vikunja/files
+      - vikunja_db:/db
+
+  vikunja:
+    image: vikunja/vikunja:latest
+    restart: unless-stopped
+    depends_on:
+      vikunja_init:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+    environment:
+      TZ: ${TZ:-UTC}
+      VIKUNJA_SERVICE_PUBLICURL: ${DOMAIN:-http://127.0.0.1:3456}
+      VIKUNJA_DATABASE_TYPE: postgres
+      VIKUNJA_DATABASE_HOST: db
+      VIKUNJA_DATABASE_DATABASE: ${POSTGRES_DB:-vikunja}
+      VIKUNJA_DATABASE_USER: ${POSTGRES_USER:-vikunja}
+      VIKUNJA_DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+      VIKUNJA_SERVICE_SECRET: ${VIKUNJA_SERVICE_SECRET}
+    ports:
+      - "127.0.0.1:3456:3456"
+    volumes:
+      - vikunja_files:/app/vikunja/files
+      - vikunja_db:/db
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      POSTGRES_DB: ${POSTGRES_DB:-vikunja}
+      POSTGRES_USER: ${POSTGRES_USER:-vikunja}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - vikunja_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-vikunja} -d $${POSTGRES_DB:-vikunja}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  vikunja_files:
+  vikunja_db:
+  vikunja_pgdata:

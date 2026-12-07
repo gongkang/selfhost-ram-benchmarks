@@ -1,0 +1,18 @@
+services:
+  gatus:
+    image: ghcr.io/twin/gatus:stable
+    container_name: gatus
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      GATUS_LOG_LEVEL: ${GATUS_LOG_LEVEL:-INFO}
+      GATUS_CONFIG_PATH: ${GATUS_CONFIG_PATH:-/config/config.yaml}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - gatus-config:/config
+      - gatus-data:/data
+
+volumes:
+  gatus-config:
+  gatus-data:

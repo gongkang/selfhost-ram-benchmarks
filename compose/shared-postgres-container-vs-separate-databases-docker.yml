@@ -1,0 +1,114 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CADDY_HTTP_PORT:-18080}:80"
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    depends_on:
+      - gitea
+      - umami
+
+  gitea:
+    image: gitea/gitea:1.22
+    restart: unless-stopped
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+      TZ: ${TZ:-UTC}
+      GITEA__database__DB_TYPE: postgres
+      GITEA__database__HOST: db:5432
+      GITEA__database__NAME: gitea
+      GITEA__database__USER: gitea_user
+      GITEA__database__PASSWD: ${GITEA_DB_PASSWORD}
+      GITEA__server__DOMAIN: ${GITEA_DOMAIN:-git.local}
+      GITEA__server__ROOT_URL: http://${GITEA_DOMAIN:-git.local}/
+      GITEA__server__SSH_DOMAIN: ${GITEA_DOMAIN:-git.local}
+      GITEA__server__SSH_PORT: ${GITEA_SSH_PORT:-2222}
+      GITEA__server__HTTP_PORT: "3000"
+      GITEA__server__PROTOCOL: http
+      GITEA__security__SECRET_KEY: ${GITEA_SECRET_KEY}
+      GITEA__security__INTERNAL_TOKEN: ${GITEA_INTERNAL_TOKEN}
+      GITEA__oauth2__JWT_SECRET: ${GITEA_JWT_SECRET}
+      GITEA__service__DISABLE_REGISTRATION: "true"
+    volumes:
+      - gitea_data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  umami:
+    image: ghcr.io/umami-software/umami:latest
+    restart: unless-stopped
+    init: true
+    environment:
+      DATABASE_URL: postgresql://umami_user:${UMAMI_DB_PASSWORD}@db:5432/umami
+      APP_SECRET: ${APP_SECRET}
+      TWO_FACTOR_ENCRYPTION_KEY: ${TWO_FACTOR_ENCRYPTION_KEY}
+      TZ: ${TZ:-UTC}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:3000/api/heartbeat || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD}
+      POSTGRES_DB: postgres
+      GITEA_DB_PASSWORD: ${GITEA_DB_PASSWORD}
+      UMAMI_DB_PASSWORD: ${UMAMI_DB_PASSWORD}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    configs:
+      - source: init_apps_sql
+        target: /docker-entrypoint-initdb.d/01-init-apps.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+configs:
+  caddyfile:
+    content: |
+      {
+        auto_https off
+      }
+      http://git.local {
+        reverse_proxy gitea:3000
+      }
+      http://analytics.local {
+        reverse_proxy umami:3000
+      }
+  init_apps_sql:
+    content: |
+      -- Runs once on first init of the pg_data volume.
+      -- Passwords are injected by the entrypoint via psql variables.
+      \set gitea_pw `printf '%s' "$GITEA_DB_PASSWORD"`
+      \set umami_pw `printf '%s' "$UMAMI_DB_PASSWORD"`
+
+      CREATE ROLE gitea_user LOGIN PASSWORD :'gitea_pw';
+      CREATE ROLE umami_user LOGIN PASSWORD :'umami_pw';
+
+      CREATE DATABASE gitea OWNER gitea_user;
+      CREATE DATABASE umami OWNER umami_user;
+
+      REVOKE ALL ON DATABASE gitea FROM PUBLIC;
+      REVOKE ALL ON DATABASE umami FROM PUBLIC;
+
+      GRANT ALL PRIVILEGES ON DATABASE gitea TO gitea_user;
+      GRANT ALL PRIVILEGES ON DATABASE umami TO umami_user;
+
+volumes:
+  gitea_data:
+  pg_data:

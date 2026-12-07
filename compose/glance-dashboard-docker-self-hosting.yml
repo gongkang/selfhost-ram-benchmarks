@@ -1,0 +1,28 @@
+services:
+  glance:
+    container_name: glance
+    image: glanceapp/glance:latest
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+    configs:
+      - source: glance_yml
+        target: /app/config/glance.yml
+    ports:
+      - "127.0.0.1:${GLANCE_PORT:-8080}:8080"
+
+configs:
+  glance_yml:
+    content: |
+      pages:
+        - name: Home
+          columns:
+            - size: small
+              widgets:
+                - type: clock
+                  hour-format: 24h
+                - type: calendar
+            - size: full
+              widgets:
+                - type: hacker-news
+                  limit: 10

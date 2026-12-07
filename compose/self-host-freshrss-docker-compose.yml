@@ -1,0 +1,43 @@
+services:
+  freshrss:
+    image: freshrss/freshrss:latest
+    container_name: freshrss
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      TZ: ${TZ:-UTC}
+      CRON_MIN: "*/20"
+      BASE_URL: ${BASE_URL}
+      DB_HOST: db
+      DB_BASE: freshrss
+      DB_USER: freshrss
+      DB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - freshrss_data:/var/www/FreshRSS/data
+      - freshrss_extensions:/var/www/FreshRSS/extensions
+
+  db:
+    image: postgres:16-alpine
+    container_name: freshrss-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: freshrss
+      POSTGRES_USER: freshrss
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - freshrss_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U freshrss -d freshrss"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  freshrss_data:
+  freshrss_extensions:
+  freshrss_db:

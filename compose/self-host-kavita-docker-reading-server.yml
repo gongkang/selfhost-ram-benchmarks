@@ -1,0 +1,13 @@
+services:
+  kavita:
+    image: kizaing/kavita:latest
+    container_name: kavita
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - ./kavita-config:/kavita/config
+      - ./library:/manga:ro
+      - ./books:/books:ro
+    environment:
+      - TZ=${TZ:-UTC}

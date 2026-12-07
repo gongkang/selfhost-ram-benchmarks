@@ -1,0 +1,97 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CADDY_HTTP_PORT:-18080}:80"
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    depends_on:
+      - n8n
+      - actual
+      - uptime-kuma
+      - vaultwarden
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:${N8N_VERSION:-stable}
+    restart: unless-stopped
+    environment:
+      - N8N_HOST=${N8N_HOST:-n8n.local}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      - N8N_WEBHOOK_URL=${N8N_WEBHOOK_URL:-http://n8n.local/}
+      - N8N_SECURE_COOKIE=${N8N_SECURE_COOKIE:-false}
+      - GENERIC_TIMEZONE=${GENERIC_TIMEZONE:-UTC}
+      - TZ=${GENERIC_TIMEZONE:-UTC}
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+      - N8N_RESTRICT_FILE_ACCESS_TO=/files
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - n8n_files:/files
+
+  actual:
+    image: actualbudget/actual-server:latest
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - actual_data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5006/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    restart: unless-stopped
+    volumes:
+      - uptime-kuma:/app/data
+
+  vaultwarden:
+    image: vaultwarden/server:latest
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${VAULTWARDEN_DOMAIN:-http://vault.local}
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+      SIGNUPS_ALLOWED: ${SIGNUPS_ALLOWED:-true}
+      TZ: ${TZ:-UTC}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      ENABLE_WEBSOCKET: "true"
+      IP_HEADER: X-Real-IP
+      IP_HEADER_TRUSTED_PROXIES: local
+    volumes:
+      - vw_data:/data
+
+configs:
+  caddyfile:
+    content: |
+      {
+        auto_https off
+      }
+
+      http://n8n.local {
+        reverse_proxy n8n:5678
+      }
+
+      http://budget.local {
+        reverse_proxy actual:5006
+      }
+
+      http://status.local {
+        reverse_proxy uptime-kuma:3001
+      }
+
+      http://vault.local {
+        reverse_proxy vaultwarden:80
+      }
+
+volumes:
+  n8n_data:
+  n8n_files:
+  actual_data:
+  uptime-kuma:
+  vw_data:

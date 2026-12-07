@@ -1,0 +1,48 @@
+services:
+  docmost:
+    image: docmost/docmost:latest
+    depends_on:
+      - db
+      - redis
+    environment:
+      APP_URL: ${APP_URL}
+      APP_SECRET: ${APP_SECRET}
+      DATABASE_URL: postgresql://docmost:${DB_PASSWORD}@db:5432/docmost
+      REDIS_URL: redis://redis:6379
+      PORT: ${PORT:-3000}
+      TZ: ${TZ:-UTC}
+      FILE_UPLOAD_SIZE_LIMIT: ${FILE_UPLOAD_SIZE_LIMIT:-50mb}
+      PAGE_HISTORY_INTERVAL: ${PAGE_HISTORY_INTERVAL:-5m}
+      DISABLE_TELEMETRY: ${DISABLE_TELEMETRY:-false}
+      IFRAME_EMBED_ALLOWED: ${IFRAME_EMBED_ALLOWED:-false}
+      IFRAME_ALLOWED_ORIGINS: ${IFRAME_ALLOWED_ORIGINS:-}
+      DEBUG_MODE: ${DEBUG_MODE:-false}
+      DEBUG_DB: ${DEBUG_DB:-false}
+      LOG_HTTP: ${LOG_HTTP:-false}
+    ports:
+      - "127.0.0.1:${PORT:-3000}:${PORT:-3000}"
+    restart: unless-stopped
+    volumes:
+      - docmost:/app/data/storage
+
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: docmost
+      POSTGRES_USER: docmost
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    restart: unless-stopped
+    volumes:
+      - db_data:/var/lib/postgresql
+
+  redis:
+    image: redis:8
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+
+volumes:
+  docmost:
+  db_data:
+  redis_data:

@@ -1,0 +1,1631 @@
+{
+  "generated_at": "2026-12-07T06:23:54+00:00",
+  "repository_url": "https://github.com/gongkang/selfhost-ram-benchmarks",
+  "site_url": "https://vpsfolio.com",
+  "methodology_url": "https://vpsfolio.com/method/",
+  "summary": {
+    "total_apps": 48,
+    "total_stacks": 8,
+    "total_comparisons": 12,
+    "median_ram_mb": 143.5,
+    "lightest": {
+      "app_name": "Silverbullet",
+      "slug": "silverbullet-docker-compose-self-hosting",
+      "verified_ram_mb": 2.2
+    },
+    "heaviest": {
+      "app_name": "Karakeep",
+      "slug": "self-host-karakeep-docker",
+      "verified_ram_mb": 1001.4
+    },
+    "fits_1gb_count": 37,
+    "fits_2gb_count": 9,
+    "fits_4gb_count": 2,
+    "top_same_category_gaps": [
+      {
+        "category": "Productivity",
+        "lightest_app": "Silverbullet",
+        "lightest_slug": "silverbullet-docker-compose-self-hosting",
+        "lightest_ram_mb": 2.2,
+        "heaviest_app": "Karakeep",
+        "heaviest_slug": "self-host-karakeep-docker",
+        "heaviest_ram_mb": 1001.4,
+        "delta_mb": 999.2,
+        "ratio": 455.2
+      },
+      {
+        "category": "DevTools",
+        "lightest_app": "IT-Tools",
+        "lightest_slug": "self-host-it-tools-docker",
+        "lightest_ram_mb": 8.2,
+        "heaviest_app": "Directus",
+        "heaviest_slug": "self-host-directus-docker-compose",
+        "heaviest_ram_mb": 262.3,
+        "delta_mb": 254.1,
+        "ratio": 32.0
+      },
+      {
+        "category": "Media",
+        "lightest_app": "Navidrome",
+        "lightest_slug": "navidrome-docker-self-hosting",
+        "lightest_ram_mb": 26.1,
+        "heaviest_app": "Kavita",
+        "heaviest_slug": "self-host-kavita-docker-reading-server",
+        "heaviest_ram_mb": 361.2,
+        "delta_mb": 335.1,
+        "ratio": 13.8
+      },
+      {
+        "category": "Communication",
+        "lightest_app": "Gotify",
+        "lightest_slug": "gotify-docker-self-hosting",
+        "lightest_ram_mb": 9.9,
+        "heaviest_app": "Listmonk",
+        "heaviest_slug": "listmonk-docker-self-hosting",
+        "heaviest_ram_mb": 94.8,
+        "delta_mb": 84.9,
+        "ratio": 9.6
+      },
+      {
+        "category": "Finance",
+        "lightest_app": "Actual Budget",
+        "lightest_slug": "self-host-actual-budget-docker",
+        "lightest_ram_mb": 148.4,
+        "heaviest_app": "Sure",
+        "heaviest_slug": "self-host-sure-docker-vps",
+        "heaviest_ram_mb": 798.3,
+        "delta_mb": 649.9,
+        "ratio": 5.4
+      },
+      {
+        "category": "Other",
+        "lightest_app": "Whoogle",
+        "lightest_slug": "self-host-whoogle-search-docker",
+        "lightest_ram_mb": 127.1,
+        "heaviest_app": "SearXNG",
+        "heaviest_slug": "searxng-docker-self-hosting",
+        "heaviest_ram_mb": 138.6,
+        "delta_mb": 11.5,
+        "ratio": 1.1
+      }
+    ]
+  },
+  "apps": [
+    {
+      "slug": "silverbullet-docker-compose-self-hosting",
+      "app_name": "Silverbullet",
+      "repo_url": "https://github.com/silverbulletmd/silverbullet",
+      "category": "Productivity",
+      "verified_ram_mb": 2.2,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "silverbullet",
+          "image": "ghcr.io/silverbulletmd/silverbullet:latest",
+          "ram_mb": 2.2
+        }
+      ],
+      "startup_s": 75.2,
+      "ports": [
+        3000
+      ],
+      "http_status": 307,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/silverbullet-docker-compose-self-hosting/",
+      "compose_file": "compose/silverbullet-docker-compose-self-hosting.yml",
+      "verified_date": "2026-12-06"
+    },
+    {
+      "slug": "vaultwarden-docker-compose-self-hosting",
+      "app_name": "Vaultwarden",
+      "repo_url": "https://github.com/dani-garcia/vaultwarden",
+      "category": "Productivity",
+      "verified_ram_mb": 7.1,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "vaultwarden",
+          "image": "vaultwarden/server:latest",
+          "ram_mb": 7.1
+        }
+      ],
+      "startup_s": 99.3,
+      "ports": [
+        8000
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/vaultwarden-docker-compose-self-hosting/",
+      "compose_file": "compose/vaultwarden-docker-compose-self-hosting.yml",
+      "verified_date": "2026-11-16"
+    },
+    {
+      "slug": "self-host-it-tools-docker",
+      "app_name": "IT-Tools",
+      "repo_url": "https://github.com/CorentinTh/it-tools",
+      "category": "DevTools",
+      "verified_ram_mb": 8.2,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "it-tools",
+          "image": "corentinth/it-tools:latest",
+          "ram_mb": 8.2
+        }
+      ],
+      "startup_s": 46.6,
+      "ports": [
+        8080
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-it-tools-docker/",
+      "compose_file": "compose/self-host-it-tools-docker.yml",
+      "verified_date": "2026-11-25"
+    },
+    {
+      "slug": "gotify-docker-self-hosting",
+      "app_name": "Gotify",
+      "repo_url": "https://github.com/gotify/server",
+      "category": "Communication",
+      "verified_ram_mb": 9.9,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "gotify",
+          "image": "gotify/server:latest",
+          "ram_mb": 9.9
+        }
+      ],
+      "startup_s": 52.2,
+      "ports": [
+        8080
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/gotify-docker-self-hosting/",
+      "compose_file": "compose/gotify-docker-self-hosting.yml",
+      "verified_date": "2026-12-03"
+    },
+    {
+      "slug": "self-host-adguard-home-docker",
+      "app_name": "AdGuard Home",
+      "repo_url": "https://github.com/AdguardTeam/AdGuardHome",
+      "category": "DevTools",
+      "verified_ram_mb": 10.6,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "adguardhome",
+          "image": "adguard/adguardhome:latest",
+          "ram_mb": 10.6
+        }
+      ],
+      "startup_s": 191.8,
+      "ports": [
+        53,
+        3000
+      ],
+      "http_status": 302,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-adguard-home-docker/",
+      "compose_file": "compose/self-host-adguard-home-docker.yml",
+      "verified_date": "2026-11-24"
+    },
+    {
+      "slug": "self-host-gatus-docker-health-dashboard",
+      "app_name": "Gatus",
+      "repo_url": "https://github.com/TwiN/gatus",
+      "category": "DevTools",
+      "verified_ram_mb": 11.4,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "gatus",
+          "image": "ghcr.io/twin/gatus:stable",
+          "ram_mb": 11.4
+        }
+      ],
+      "startup_s": 40.7,
+      "ports": [
+        8080
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-gatus-docker-health-dashboard/",
+      "compose_file": "compose/self-host-gatus-docker-health-dashboard.yml",
+      "verified_date": "2026-12-01"
+    },
+    {
+      "slug": "self-host-beszel-docker-monitoring",
+      "app_name": "Beszel",
+      "repo_url": "https://github.com/henrygd/beszel",
+      "category": "DevTools",
+      "verified_ram_mb": 16.3,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "beszel",
+          "image": "henrygd/beszel:latest",
+          "ram_mb": 16.3
+        }
+      ],
+      "startup_s": 45.4,
+      "ports": [
+        8090
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-beszel-docker-monitoring/",
+      "compose_file": "compose/self-host-beszel-docker-monitoring.yml",
+      "verified_date": "2026-12-01"
+    },
+    {
+      "slug": "self-host-memos-docker-compose",
+      "app_name": "Memos",
+      "repo_url": "https://github.com/usememos/memos",
+      "category": "Productivity",
+      "verified_ram_mb": 18.5,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "memos",
+          "image": "neosmemo/memos:stable",
+          "ram_mb": 18.5
+        }
+      ],
+      "startup_s": 41.5,
+      "ports": [
+        5230
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-memos-docker-compose/",
+      "compose_file": "compose/self-host-memos-docker-compose.yml",
+      "verified_date": "2026-11-18"
+    },
+    {
+      "slug": "self-host-ntfy-docker-push-notifications",
+      "app_name": "ntfy",
+      "repo_url": "https://github.com/binwiederhier/ntfy",
+      "category": "Communication",
+      "verified_ram_mb": 18.8,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "ntfy",
+          "image": "binwiederhier/ntfy:latest",
+          "ram_mb": 18.8
+        }
+      ],
+      "startup_s": 44.8,
+      "ports": [
+        8080
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-ntfy-docker-push-notifications/",
+      "compose_file": "compose/self-host-ntfy-docker-push-notifications.yml",
+      "verified_date": "2026-12-04"
+    },
+    {
+      "slug": "glance-dashboard-docker-self-hosting",
+      "app_name": "Glance",
+      "repo_url": "https://github.com/glanceapp/glance",
+      "category": "Productivity",
+      "verified_ram_mb": 21.6,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "glance",
+          "image": "glanceapp/glance:latest",
+          "ram_mb": 21.6
+        }
+      ],
+      "startup_s": 37.6,
+      "ports": [
+        8080
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/glance-dashboard-docker-self-hosting/",
+      "compose_file": "compose/glance-dashboard-docker-self-hosting.yml",
+      "verified_date": "2026-11-24"
+    },
+    {
+      "slug": "navidrome-docker-self-hosting",
+      "app_name": "Navidrome",
+      "repo_url": "https://github.com/navidrome/navidrome",
+      "category": "Media",
+      "verified_ram_mb": 26.1,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "navidrome",
+          "image": "navidrome/navidrome:latest",
+          "ram_mb": 26.1
+        }
+      ],
+      "startup_s": 55.8,
+      "ports": [
+        4533
+      ],
+      "http_status": 302,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/navidrome-docker-self-hosting/",
+      "compose_file": "compose/navidrome-docker-self-hosting.yml",
+      "verified_date": "2026-11-24"
+    },
+    {
+      "slug": "filebrowser-docker-self-host",
+      "app_name": "Filebrowser",
+      "repo_url": "https://github.com/filebrowser/filebrowser",
+      "category": "Productivity",
+      "verified_ram_mb": 30.6,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "redis",
+          "image": "redis:7-alpine",
+          "ram_mb": 18.4
+        },
+        {
+          "service": "filebrowser",
+          "image": "filebrowser/filebrowser:latest",
+          "ram_mb": 12.2
+        }
+      ],
+      "startup_s": 61.3,
+      "ports": [
+        8000
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/filebrowser-docker-self-host/",
+      "compose_file": "compose/filebrowser-docker-self-host.yml",
+      "verified_date": "2026-11-24"
+    },
+    {
+      "slug": "self-host-miniflux-docker",
+      "app_name": "Miniflux",
+      "repo_url": "https://github.com/miniflux/v2",
+      "category": "Productivity",
+      "verified_ram_mb": 43.8,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "db",
+          "image": "postgres:16-alpine",
+          "ram_mb": 28.8
+        },
+        {
+          "service": "miniflux",
+          "image": "miniflux/miniflux:latest",
+          "ram_mb": 15.0
+        }
+      ],
+      "startup_s": 76.4,
+      "ports": [
+        8080
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-miniflux-docker/",
+      "compose_file": "compose/self-host-miniflux-docker.yml",
+      "verified_date": "2026-11-20"
+    },
+    {
+      "slug": "self-host-freshrss-docker-compose",
+      "app_name": "FreshRSS",
+      "repo_url": "https://github.com/FreshRSS/FreshRSS",
+      "category": "Productivity",
+      "verified_ram_mb": 53.5,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "db",
+          "image": "postgres:16-alpine",
+          "ram_mb": 34.7
+        },
+        {
+          "service": "freshrss",
+          "image": "freshrss/freshrss:latest",
+          "ram_mb": 18.9
+        }
+      ],
+      "startup_s": 59.5,
+      "ports": [
+        8080
+      ],
+      "http_status": 302,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-freshrss-docker-compose/",
+      "compose_file": "compose/self-host-freshrss-docker-compose.yml",
+      "verified_date": "2026-11-24"
+    },
+    {
+      "slug": "triliumnext-trilium-docker-compose",
+      "app_name": "TriliumNext",
+      "repo_url": "https://github.com/TriliumNext/Trilium",
+      "category": "Productivity",
+      "verified_ram_mb": 64.8,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "trilium",
+          "image": "triliumnext/trilium:latest",
+          "ram_mb": 64.8
+        }
+      ],
+      "startup_s": 57.2,
+      "ports": [
+        8080
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/triliumnext-trilium-docker-compose/",
+      "compose_file": "compose/triliumnext-trilium-docker-compose.yml",
+      "verified_date": "2026-12-05"
+    },
+    {
+      "slug": "self-host-audiobookshelf-docker",
+      "app_name": "Audiobookshelf",
+      "repo_url": "https://github.com/advplyr/audiobookshelf",
+      "category": "Media",
+      "verified_ram_mb": 75.3,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "audiobookshelf",
+          "image": "ghcr.io/advplyr/audiobookshelf:latest",
+          "ram_mb": 75.3
+        }
+      ],
+      "startup_s": 38.0,
+      "ports": [
+        13378
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-audiobookshelf-docker/",
+      "compose_file": "compose/self-host-audiobookshelf-docker.yml",
+      "verified_date": "2026-11-23"
+    },
+    {
+      "slug": "self-host-vikunja-docker-compose",
+      "app_name": "Vikunja",
+      "repo_url": "https://github.com/go-vikunja/vikunja",
+      "category": "Productivity",
+      "verified_ram_mb": 76.5,
+      "containers": 3,
+      "container_breakdown": [
+        {
+          "service": "vikunja",
+          "image": "vikunja/vikunja:latest",
+          "ram_mb": 50.3
+        },
+        {
+          "service": "db",
+          "image": "postgres:16-alpine",
+          "ram_mb": 26.2
+        }
+      ],
+      "startup_s": 48.2,
+      "ports": [
+        3456
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-vikunja-docker-compose/",
+      "compose_file": "compose/self-host-vikunja-docker-compose.yml",
+      "verified_date": "2026-11-30"
+    },
+    {
+      "slug": "listmonk-docker-self-hosting",
+      "app_name": "Listmonk",
+      "repo_url": "https://github.com/knadh/listmonk",
+      "category": "Communication",
+      "verified_ram_mb": 94.8,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "db",
+          "image": "postgres:17-alpine",
+          "ram_mb": 50.3
+        },
+        {
+          "service": "app",
+          "image": "listmonk/listmonk:latest",
+          "ram_mb": 44.5
+        }
+      ],
+      "startup_s": 55.3,
+      "ports": [
+        9000
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/listmonk-docker-self-hosting/",
+      "compose_file": "compose/listmonk-docker-self-hosting.yml",
+      "verified_date": "2026-11-23"
+    },
+    {
+      "slug": "wallabag-docker-self-hosting",
+      "app_name": "Wallabag",
+      "repo_url": "https://github.com/wallabag/wallabag",
+      "category": "Productivity",
+      "verified_ram_mb": 95.5,
+      "containers": 3,
+      "container_breakdown": [
+        {
+          "service": "wallabag",
+          "image": "wallabag/wallabag:latest",
+          "ram_mb": 64.0
+        },
+        {
+          "service": "db",
+          "image": "postgres:16-alpine",
+          "ram_mb": 23.3
+        },
+        {
+          "service": "redis",
+          "image": "redis:7-alpine",
+          "ram_mb": 8.2
+        }
+      ],
+      "startup_s": 149.5,
+      "ports": [
+        8000
+      ],
+      "http_status": 302,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/wallabag-docker-self-hosting/",
+      "compose_file": "compose/wallabag-docker-self-hosting.yml",
+      "verified_date": "2026-11-30"
+    },
+    {
+      "slug": "self-host-changedetection-io-docker",
+      "app_name": "changedetection.io",
+      "repo_url": "https://github.com/dgtlmoon/changedetection.io",
+      "category": "DevTools",
+      "verified_ram_mb": 104.6,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "changedetection",
+          "image": "ghcr.io/dgtlmoon/changedetection.io:latest",
+          "ram_mb": 104.6
+        }
+      ],
+      "startup_s": 125.0,
+      "ports": [
+        5000
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-changedetection-io-docker/",
+      "compose_file": "compose/self-host-changedetection-io-docker.yml",
+      "verified_date": "2026-12-02"
+    },
+    {
+      "slug": "self-host-whoogle-search-docker",
+      "app_name": "Whoogle",
+      "repo_url": "https://github.com/benbusby/whoogle-search",
+      "category": "Other",
+      "verified_ram_mb": 127.1,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "whoogle-search",
+          "image": "benbusby/whoogle-search:latest",
+          "ram_mb": 127.1
+        }
+      ],
+      "startup_s": 90.3,
+      "ports": [
+        5000
+      ],
+      "http_status": 401,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-whoogle-search-docker/",
+      "compose_file": "compose/self-host-whoogle-search-docker.yml",
+      "verified_date": "2026-11-21"
+    },
+    {
+      "slug": "wikijs-docker-compose-postgresql",
+      "app_name": "Wiki.js",
+      "repo_url": "https://github.com/requarks/wiki",
+      "category": "Productivity",
+      "verified_ram_mb": 128.4,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "wiki",
+          "image": "requarks/wiki:2",
+          "ram_mb": 89.0
+        },
+        {
+          "service": "db",
+          "image": "postgres:17-alpine",
+          "ram_mb": 39.4
+        }
+      ],
+      "startup_s": 92.0,
+      "ports": [
+        3000
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/wikijs-docker-compose-postgresql/",
+      "compose_file": "compose/wikijs-docker-compose-postgresql.yml",
+      "verified_date": "2026-11-22"
+    },
+    {
+      "slug": "hyscribe-docker-self-hosting",
+      "app_name": "HyScribe",
+      "repo_url": "https://github.com/hyscaler/HyScribe",
+      "category": "Other",
+      "verified_ram_mb": 130.0,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "db",
+          "image": "mariadb:11.8@sha256:e1d5495f445654134f226f55a41ce0da227116f6f27f283101f405c794d841fc",
+          "ram_mb": 128.5
+        },
+        {
+          "service": "hyscribe",
+          "image": "docker.io/hyscribe/hyscribe:latest",
+          "ram_mb": 1.5
+        }
+      ],
+      "startup_s": 62.3,
+      "ports": [
+        8080
+      ],
+      "http_status": 303,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/hyscribe-docker-self-hosting/",
+      "compose_file": "compose/hyscribe-docker-self-hosting.yml",
+      "verified_date": "2026-12-05"
+    },
+    {
+      "slug": "searxng-docker-self-hosting",
+      "app_name": "SearXNG",
+      "repo_url": "https://github.com/searxng/searxng",
+      "category": "Other",
+      "verified_ram_mb": 138.6,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "searxng",
+          "image": "searxng/searxng:latest",
+          "ram_mb": 130.3
+        },
+        {
+          "service": "redis",
+          "image": "redis:7-alpine",
+          "ram_mb": 8.3
+        }
+      ],
+      "startup_s": 52.2,
+      "ports": [
+        8080
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/searxng-docker-self-hosting/",
+      "compose_file": "compose/searxng-docker-self-hosting.yml",
+      "verified_date": "2026-11-21"
+    },
+    {
+      "slug": "self-host-actual-budget-docker",
+      "app_name": "Actual Budget",
+      "repo_url": "https://github.com/actualbudget/actual",
+      "category": "Finance",
+      "verified_ram_mb": 148.4,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "actual",
+          "image": "actualbudget/actual-server:latest",
+          "ram_mb": 148.4
+        }
+      ],
+      "startup_s": 60.3,
+      "ports": [
+        5006
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-actual-budget-docker/",
+      "compose_file": "compose/self-host-actual-budget-docker.yml",
+      "verified_date": "2026-11-19"
+    },
+    {
+      "slug": "calibre-web-docker-self-hosting",
+      "app_name": "Calibre-Web",
+      "repo_url": "https://github.com/janeczku/calibre-web",
+      "category": "Media",
+      "verified_ram_mb": 148.9,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "calibre-web",
+          "image": "lscr.io/linuxserver/calibre-web:latest",
+          "ram_mb": 148.9
+        }
+      ],
+      "startup_s": 87.3,
+      "ports": [
+        8083
+      ],
+      "http_status": 302,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/calibre-web-docker-self-hosting/",
+      "compose_file": "compose/calibre-web-docker-self-hosting.yml",
+      "verified_date": "2026-12-05"
+    },
+    {
+      "slug": "self-host-linkding-docker-bookmarks",
+      "app_name": "Linkding",
+      "repo_url": "https://github.com/sissbruecker/linkding",
+      "category": "Productivity",
+      "verified_ram_mb": 149.4,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "linkding",
+          "image": "sissbruecker/linkding:latest",
+          "ram_mb": 149.4
+        }
+      ],
+      "startup_s": 86.2,
+      "ports": [
+        9090
+      ],
+      "http_status": 302,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-linkding-docker-bookmarks/",
+      "compose_file": "compose/self-host-linkding-docker-bookmarks.yml",
+      "verified_date": "2026-12-02"
+    },
+    {
+      "slug": "self-host-homepage-dashboard-docker-compose",
+      "app_name": "Homepage",
+      "repo_url": "https://github.com/gethomepage/homepage",
+      "category": "Productivity",
+      "verified_ram_mb": 155.9,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "homepage",
+          "image": "ghcr.io/gethomepage/homepage:latest",
+          "ram_mb": 155.9
+        }
+      ],
+      "startup_s": 47.5,
+      "ports": [
+        3000
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-homepage-dashboard-docker-compose/",
+      "compose_file": "compose/self-host-homepage-dashboard-docker-compose.yml",
+      "verified_date": "2026-11-24"
+    },
+    {
+      "slug": "planka-docker-self-hosting-kanban",
+      "app_name": "Planka",
+      "repo_url": "https://github.com/plankanban/planka",
+      "category": "Productivity",
+      "verified_ram_mb": 163.7,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "planka",
+          "image": "ghcr.io/plankanban/planka:latest",
+          "ram_mb": 137.6
+        },
+        {
+          "service": "postgres",
+          "image": "postgres:16-alpine",
+          "ram_mb": 26.1
+        }
+      ],
+      "startup_s": 127.8,
+      "ports": [
+        3000
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/planka-docker-self-hosting-kanban/",
+      "compose_file": "compose/planka-docker-self-hosting-kanban.yml",
+      "verified_date": "2026-12-02"
+    },
+    {
+      "slug": "self-host-firefly-iii-docker-compose",
+      "app_name": "Firefly III",
+      "repo_url": "https://github.com/firefly-iii/firefly-iii",
+      "category": "Finance",
+      "verified_ram_mb": 187.7,
+      "containers": 3,
+      "container_breakdown": [
+        {
+          "service": "db",
+          "image": "mariadb:11",
+          "ram_mb": 152.0
+        },
+        {
+          "service": "app",
+          "image": "fireflyiii/core:latest",
+          "ram_mb": 27.5
+        },
+        {
+          "service": "redis",
+          "image": "redis:7-alpine",
+          "ram_mb": 8.2
+        }
+      ],
+      "startup_s": 93.6,
+      "ports": [
+        8080
+      ],
+      "http_status": 302,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-firefly-iii-docker-compose/",
+      "compose_file": "compose/self-host-firefly-iii-docker-compose.yml",
+      "verified_date": "2026-12-01"
+    },
+    {
+      "slug": "self-host-gitea-docker-compose",
+      "app_name": "Gitea",
+      "repo_url": "https://github.com/go-gitea/gitea",
+      "category": "DevTools",
+      "verified_ram_mb": 197.9,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "server",
+          "image": "gitea/gitea:1.22",
+          "ram_mb": 173.7
+        },
+        {
+          "service": "db",
+          "image": "postgres:16-alpine",
+          "ram_mb": 24.2
+        }
+      ],
+      "startup_s": 193.9,
+      "ports": [
+        2222,
+        3000
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-gitea-docker-compose/",
+      "compose_file": "compose/self-host-gitea-docker-compose.yml",
+      "verified_date": "2026-11-18"
+    },
+    {
+      "slug": "self-host-uptime-kuma-docker-vps",
+      "app_name": "Uptime Kuma",
+      "repo_url": "https://github.com/louislam/uptime-kuma",
+      "category": "DevTools",
+      "verified_ram_mb": 206.5,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "uptime-kuma",
+          "image": "louislam/uptime-kuma:2",
+          "ram_mb": 206.5
+        }
+      ],
+      "startup_s": 43.0,
+      "ports": [
+        3001
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-uptime-kuma-docker-vps/",
+      "compose_file": "compose/self-host-uptime-kuma-docker-vps.yml",
+      "verified_date": "2026-11-16"
+    },
+    {
+      "slug": "self-host-umami-docker-compose",
+      "app_name": "Umami",
+      "repo_url": "https://github.com/umami-software/umami",
+      "category": "Analytics",
+      "verified_ram_mb": 212.3,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "umami",
+          "image": "ghcr.io/umami-software/umami:latest",
+          "ram_mb": 165.9
+        },
+        {
+          "service": "db",
+          "image": "postgres:15-alpine",
+          "ram_mb": 46.4
+        }
+      ],
+      "startup_s": 109.7,
+      "ports": [
+        3000
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-umami-docker-compose/",
+      "compose_file": "compose/self-host-umami-docker-compose.yml",
+      "verified_date": "2026-11-17"
+    },
+    {
+      "slug": "self-host-nginx-proxy-manager-docker",
+      "app_name": "Nginx Proxy Manager",
+      "repo_url": "https://github.com/NginxProxyManager/nginx-proxy-manager",
+      "category": "DevTools",
+      "verified_ram_mb": 246.2,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "app",
+          "image": "jc21/nginx-proxy-manager:2.17.0",
+          "ram_mb": 152.7
+        },
+        {
+          "service": "db",
+          "image": "linuxserver/mariadb:latest",
+          "ram_mb": 93.5
+        }
+      ],
+      "startup_s": 152.0,
+      "ports": [
+        80,
+        81,
+        443
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-nginx-proxy-manager-docker/",
+      "compose_file": "compose/self-host-nginx-proxy-manager-docker.yml",
+      "verified_date": "2026-11-24"
+    },
+    {
+      "slug": "self-host-directus-docker-compose",
+      "app_name": "Directus",
+      "repo_url": "https://github.com/directus/directus",
+      "category": "DevTools",
+      "verified_ram_mb": 262.3,
+      "containers": 3,
+      "container_breakdown": [
+        {
+          "service": "directus",
+          "image": "directus/directus:11",
+          "ram_mb": 205.6
+        },
+        {
+          "service": "database",
+          "image": "postgres:16-alpine",
+          "ram_mb": 44.7
+        },
+        {
+          "service": "cache",
+          "image": "redis:7-alpine",
+          "ram_mb": 12.0
+        }
+      ],
+      "startup_s": 93.8,
+      "ports": [
+        8055
+      ],
+      "http_status": 302,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-directus-docker-compose/",
+      "compose_file": "compose/self-host-directus-docker-compose.yml",
+      "verified_date": "2026-11-28"
+    },
+    {
+      "slug": "self-host-affine-docker",
+      "app_name": "AFFiNE",
+      "repo_url": "https://github.com/toeverything/AFFiNE",
+      "category": "Productivity",
+      "verified_ram_mb": 271.7,
+      "containers": 4,
+      "container_breakdown": [
+        {
+          "service": "affine",
+          "image": "ghcr.io/toeverything/affine:stable",
+          "ram_mb": 204.8
+        },
+        {
+          "service": "postgres",
+          "image": "pgvector/pgvector:pg16",
+          "ram_mb": 63.0
+        },
+        {
+          "service": "redis",
+          "image": "redis:7-alpine",
+          "ram_mb": 4.0
+        }
+      ],
+      "startup_s": 87.5,
+      "ports": [
+        3010
+      ],
+      "http_status": 302,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-affine-docker/",
+      "compose_file": "compose/self-host-affine-docker.yml",
+      "verified_date": "2026-11-24"
+    },
+    {
+      "slug": "mealie-docker-self-hosted-recipe-manager",
+      "app_name": "Mealie",
+      "repo_url": "https://github.com/mealie-recipes/mealie",
+      "category": "Productivity",
+      "verified_ram_mb": 284.6,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "mealie",
+          "image": "ghcr.io/mealie-recipes/mealie:latest",
+          "ram_mb": 248.1
+        },
+        {
+          "service": "postgres",
+          "image": "postgres:16-alpine",
+          "ram_mb": 36.5
+        }
+      ],
+      "startup_s": 126.6,
+      "ports": [
+        9091
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/mealie-docker-self-hosted-recipe-manager/",
+      "compose_file": "compose/mealie-docker-self-hosted-recipe-manager.yml",
+      "verified_date": "2026-11-22"
+    },
+    {
+      "slug": "self-host-kavita-docker-reading-server",
+      "app_name": "Kavita",
+      "repo_url": "https://github.com/Kareadita/Kavita",
+      "category": "Media",
+      "verified_ram_mb": 361.2,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "kavita",
+          "image": "kizaing/kavita:latest",
+          "ram_mb": 361.2
+        }
+      ],
+      "startup_s": 70.4,
+      "ports": [
+        5000
+      ],
+      "http_status": 200,
+      "vps_tier": "2gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-kavita-docker-reading-server/",
+      "compose_file": "compose/self-host-kavita-docker-reading-server.yml",
+      "verified_date": "2026-12-04"
+    },
+    {
+      "slug": "self-host-docmost-docker-compose",
+      "app_name": "Docmost",
+      "repo_url": "https://github.com/docmost/docmost",
+      "category": "Productivity",
+      "verified_ram_mb": 372.7,
+      "containers": 3,
+      "container_breakdown": [
+        {
+          "service": "docmost",
+          "image": "docmost/docmost:latest",
+          "ram_mb": 301.8
+        },
+        {
+          "service": "db",
+          "image": "postgres:18",
+          "ram_mb": 56.2
+        },
+        {
+          "service": "redis",
+          "image": "redis:8",
+          "ram_mb": 14.6
+        }
+      ],
+      "startup_s": 63.7,
+      "ports": [
+        3000
+      ],
+      "http_status": 200,
+      "vps_tier": "2gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-docmost-docker-compose/",
+      "compose_file": "compose/self-host-docmost-docker-compose.yml",
+      "verified_date": "2026-11-22"
+    },
+    {
+      "slug": "self-host-linkwarden-docker-compose",
+      "app_name": "Linkwarden",
+      "repo_url": "https://github.com/linkwarden/linkwarden",
+      "category": "Productivity",
+      "verified_ram_mb": 550.0,
+      "containers": 3,
+      "container_breakdown": [
+        {
+          "service": "linkwarden",
+          "image": "ghcr.io/linkwarden/linkwarden:latest",
+          "ram_mb": 475.8
+        },
+        {
+          "service": "meilisearch",
+          "image": "getmeili/meilisearch:v1.13.3",
+          "ram_mb": 44.0
+        },
+        {
+          "service": "postgres",
+          "image": "postgres:16-alpine",
+          "ram_mb": 30.3
+        }
+      ],
+      "startup_s": 189.9,
+      "ports": [
+        3000
+      ],
+      "http_status": 200,
+      "vps_tier": "2gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-linkwarden-docker-compose/",
+      "compose_file": "compose/self-host-linkwarden-docker-compose.yml",
+      "verified_date": "2026-11-24"
+    },
+    {
+      "slug": "self-host-n8n-docker-vps",
+      "app_name": "n8n",
+      "repo_url": "https://github.com/n8n-io/n8n",
+      "category": "Productivity",
+      "verified_ram_mb": 638.3,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "n8n",
+          "image": "docker.n8n.io/n8nio/n8n:stable",
+          "ram_mb": 638.3
+        }
+      ],
+      "startup_s": 37.9,
+      "ports": [
+        5678
+      ],
+      "http_status": 200,
+      "vps_tier": "2gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-n8n-docker-vps/",
+      "compose_file": "compose/self-host-n8n-docker-vps.yml",
+      "verified_date": "2026-11-16"
+    },
+    {
+      "slug": "self-host-paperless-ngx-docker",
+      "app_name": "Paperless-ngx",
+      "repo_url": "https://github.com/paperless-ngx/paperless-ngx",
+      "category": "Productivity",
+      "verified_ram_mb": 654.2,
+      "containers": 3,
+      "container_breakdown": [
+        {
+          "service": "webserver",
+          "image": "ghcr.io/paperless-ngx/paperless-ngx:latest",
+          "ram_mb": 615.3
+        },
+        {
+          "service": "db",
+          "image": "docker.io/library/postgres:16-alpine",
+          "ram_mb": 30.6
+        },
+        {
+          "service": "broker",
+          "image": "docker.io/library/redis:7-alpine",
+          "ram_mb": 8.3
+        }
+      ],
+      "startup_s": 110.8,
+      "ports": [
+        8000
+      ],
+      "http_status": 302,
+      "vps_tier": "2gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-paperless-ngx-docker/",
+      "compose_file": "compose/self-host-paperless-ngx-docker.yml",
+      "verified_date": "2026-11-24"
+    },
+    {
+      "slug": "self-host-ghost-cms-docker-compose",
+      "app_name": "Ghost",
+      "repo_url": "https://github.com/TryGhost/Ghost",
+      "category": "Productivity",
+      "verified_ram_mb": 683.2,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "db",
+          "image": "mysql:8.4",
+          "ram_mb": 501.2
+        },
+        {
+          "service": "ghost",
+          "image": "ghost:6-alpine",
+          "ram_mb": 182.0
+        }
+      ],
+      "startup_s": 147.6,
+      "ports": [
+        2368
+      ],
+      "http_status": 200,
+      "vps_tier": "2gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-ghost-cms-docker-compose/",
+      "compose_file": "compose/self-host-ghost-cms-docker-compose.yml",
+      "verified_date": "2026-12-03"
+    },
+    {
+      "slug": "self-host-sure-docker-vps",
+      "app_name": "Sure",
+      "repo_url": "https://github.com/we-promise/sure",
+      "category": "Finance",
+      "verified_ram_mb": 798.3,
+      "containers": 4,
+      "container_breakdown": [
+        {
+          "service": "web",
+          "image": "ghcr.io/we-promise/sure:stable",
+          "ram_mb": 381.1
+        },
+        {
+          "service": "worker",
+          "image": "ghcr.io/we-promise/sure:stable",
+          "ram_mb": 367.7
+        },
+        {
+          "service": "db",
+          "image": "postgres:16",
+          "ram_mb": 39.0
+        },
+        {
+          "service": "redis",
+          "image": "redis:7-alpine",
+          "ram_mb": 10.5
+        }
+      ],
+      "startup_s": 77.6,
+      "ports": [
+        3000
+      ],
+      "http_status": 302,
+      "vps_tier": "2gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-sure-docker-vps/",
+      "compose_file": "compose/self-host-sure-docker-vps.yml",
+      "verified_date": "2026-11-16"
+    },
+    {
+      "slug": "self-host-nocodb-docker-compose-postgres",
+      "app_name": "NocoDB",
+      "repo_url": "https://github.com/nocodb/nocodb",
+      "category": "Productivity",
+      "verified_ram_mb": 838.8,
+      "containers": 3,
+      "container_breakdown": [
+        {
+          "service": "nocodb",
+          "image": "nocodb/nocodb:latest",
+          "ram_mb": 765.1
+        },
+        {
+          "service": "db",
+          "image": "postgres:16-alpine",
+          "ram_mb": 69.7
+        },
+        {
+          "service": "redis",
+          "image": "redis:7-alpine",
+          "ram_mb": 4.0
+        }
+      ],
+      "startup_s": 112.8,
+      "ports": [
+        8080
+      ],
+      "http_status": 200,
+      "vps_tier": "2gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-nocodb-docker-compose-postgres/",
+      "compose_file": "compose/self-host-nocodb-docker-compose-postgres.yml",
+      "verified_date": "2026-11-24"
+    },
+    {
+      "slug": "tandoor-recipes-docker-compose",
+      "app_name": "Tandoor Recipes",
+      "repo_url": "https://github.com/TandoorRecipes/recipes",
+      "category": "Productivity",
+      "verified_ram_mb": 885.6,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "web_recipes",
+          "image": "ghcr.io/tandoorrecipes/recipes:latest",
+          "ram_mb": 845.4
+        },
+        {
+          "service": "db_recipes",
+          "image": "postgres:16-alpine",
+          "ram_mb": 40.2
+        }
+      ],
+      "startup_s": 104.9,
+      "ports": [
+        8000
+      ],
+      "http_status": 302,
+      "vps_tier": "2gb-vps",
+      "guide_url": "https://vpsfolio.com/tandoor-recipes-docker-compose/",
+      "compose_file": "compose/tandoor-recipes-docker-compose.yml",
+      "verified_date": "2026-11-30"
+    },
+    {
+      "slug": "stirling-pdf-docker-self-hosting",
+      "app_name": "Stirling-PDF",
+      "repo_url": "https://github.com/Stirling-Tools/Stirling-PDF",
+      "category": "Productivity",
+      "verified_ram_mb": 989.5,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "stirling-pdf",
+          "image": "docker.stirlingpdf.com/stirlingtools/stirling-pdf:latest",
+          "ram_mb": 989.5
+        }
+      ],
+      "startup_s": 238.1,
+      "ports": [
+        8080
+      ],
+      "http_status": 200,
+      "vps_tier": "4gb-vps",
+      "guide_url": "https://vpsfolio.com/stirling-pdf-docker-self-hosting/",
+      "compose_file": "compose/stirling-pdf-docker-self-hosting.yml",
+      "verified_date": "2026-11-18"
+    },
+    {
+      "slug": "self-host-karakeep-docker",
+      "app_name": "Karakeep",
+      "repo_url": "https://github.com/karakeep-app/karakeep",
+      "category": "Productivity",
+      "verified_ram_mb": 1001.4,
+      "containers": 3,
+      "container_breakdown": [
+        {
+          "service": "web",
+          "image": "ghcr.io/karakeep-app/karakeep:release",
+          "ram_mb": 510.7
+        },
+        {
+          "service": "chrome",
+          "image": "ghcr.io/karakeep-app/karakeep-chrome:release",
+          "ram_mb": 459.6
+        },
+        {
+          "service": "meilisearch",
+          "image": "getmeili/meilisearch:v1.55.0",
+          "ram_mb": 31.1
+        }
+      ],
+      "startup_s": 169.2,
+      "ports": [
+        3000
+      ],
+      "http_status": 307,
+      "vps_tier": "4gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-karakeep-docker/",
+      "compose_file": "compose/self-host-karakeep-docker.yml",
+      "verified_date": "2026-11-30"
+    }
+  ],
+  "stacks": [
+    {
+      "slug": "docker-compose-automated-restic-backup-restore",
+      "title": "Automated Docker Compose Backups with Restic: Verified Snapshot and Restore",
+      "kind": "infra",
+      "verified_ram_mb": 24.9,
+      "containers": 3,
+      "startup_s": 49.9,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/stacks/docker-compose-automated-restic-backup-restore/",
+      "compose_file": "compose/docker-compose-automated-restic-backup-restore.yml"
+    },
+    {
+      "slug": "homelab-essentials-1gb-vps-caddy",
+      "title": "Homelab Essentials: Vaultwarden, Gotify & Gatus on a 1 GB VPS with Caddy",
+      "kind": "stack",
+      "verified_ram_mb": 39.5,
+      "containers": 4,
+      "startup_s": 116.7,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/stacks/homelab-essentials-1gb-vps-caddy/",
+      "compose_file": "compose/homelab-essentials-1gb-vps-caddy.yml"
+    },
+    {
+      "slug": "1gb-vps-monitoring-alerting-stack-beszel-gatus-ntfy",
+      "title": "1 GB VPS Monitoring & Alerting Stack Behind Caddy 2",
+      "kind": "stack",
+      "verified_ram_mb": 61.8,
+      "containers": 4,
+      "startup_s": 51.5,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/stacks/1gb-vps-monitoring-alerting-stack-beszel-gatus-ntfy/",
+      "compose_file": "compose/1gb-vps-monitoring-alerting-stack-beszel-gatus-ntfy.yml"
+    },
+    {
+      "slug": "shared-caddy-reverse-proxy-multiple-docker-apps",
+      "title": "Shared Caddy 2 Reverse Proxy for Multiple Self-Hosted Docker Apps",
+      "kind": "infra",
+      "verified_ram_mb": 79.6,
+      "containers": 3,
+      "startup_s": 102.6,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/stacks/shared-caddy-reverse-proxy-multiple-docker-apps/",
+      "compose_file": "compose/shared-caddy-reverse-proxy-multiple-docker-apps.yml"
+    },
+    {
+      "slug": "1gb-vps-privacy-stack-caddy-vaultwarden-memos-actual",
+      "title": "1 GB VPS Privacy Stack: Caddy 2, Vaultwarden, Memos, and Actual Budget",
+      "kind": "stack",
+      "verified_ram_mb": 173.9,
+      "containers": 4,
+      "startup_s": 99.9,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/stacks/1gb-vps-privacy-stack-caddy-vaultwarden-memos-actual/",
+      "compose_file": "compose/1gb-vps-privacy-stack-caddy-vaultwarden-memos-actual.yml"
+    },
+    {
+      "slug": "shared-postgres-container-vs-separate-databases-docker",
+      "title": "Shared PostgreSQL Container vs Per-App Databases in Docker Compose (Measured)",
+      "kind": "infra",
+      "verified_ram_mb": 401.5,
+      "containers": 4,
+      "startup_s": 113.0,
+      "vps_tier": "2gb-vps",
+      "guide_url": "https://vpsfolio.com/stacks/shared-postgres-container-vs-separate-databases-docker/",
+      "compose_file": "compose/shared-postgres-container-vs-separate-databases-docker.yml"
+    },
+    {
+      "slug": "1gb-vps-indie-dev-stack-caddy-gitea-uptime-kuma-miniflux",
+      "title": "1 GB VPS Indie Dev Stack: Gitea, Uptime Kuma, and Miniflux Behind Caddy 2",
+      "kind": "stack",
+      "verified_ram_mb": 451.1,
+      "containers": 5,
+      "startup_s": 153.5,
+      "vps_tier": "2gb-vps",
+      "guide_url": "https://vpsfolio.com/stacks/1gb-vps-indie-dev-stack-caddy-gitea-uptime-kuma-miniflux/",
+      "compose_file": "compose/1gb-vps-indie-dev-stack-caddy-gitea-uptime-kuma-miniflux.yml"
+    },
+    {
+      "slug": "2gb-vps-automation-hub-caddy-n8n-actual-uptime-kuma-vaultwarden",
+      "title": "2 GB VPS Automation & Utility Hub: n8n, Actual Budget, Uptime Kuma, and Vaultwarden",
+      "kind": "stack",
+      "verified_ram_mb": 678.3,
+      "containers": 5,
+      "startup_s": 100.6,
+      "vps_tier": "2gb-vps",
+      "guide_url": "https://vpsfolio.com/stacks/2gb-vps-automation-hub-caddy-n8n-actual-uptime-kuma-vaultwarden/",
+      "compose_file": "compose/2gb-vps-automation-hub-caddy-n8n-actual-uptime-kuma-vaultwarden.yml"
+    }
+  ],
+  "comparisons": [
+    {
+      "slug": "actual-budget-vs-sure",
+      "title": "Actual Budget vs Sure: Measured RAM, Stack Complexity, and VPS Cost",
+      "guide_url": "https://vpsfolio.com/compare/actual-budget-vs-sure/",
+      "source_slugs": [
+        "self-host-actual-budget-docker",
+        "self-host-sure-docker-vps"
+      ]
+    },
+    {
+      "slug": "affine-vs-docmost",
+      "title": "AFFiNE vs Docmost: Measured RAM (271.7 vs 372.7 MB) & Docker Ops",
+      "guide_url": "https://vpsfolio.com/compare/affine-vs-docmost/",
+      "source_slugs": [
+        "self-host-affine-docker",
+        "self-host-docmost-docker-compose"
+      ]
+    },
+    {
+      "slug": "freshrss-vs-miniflux",
+      "title": "FreshRSS vs Miniflux: Measured RAM (53.5 vs 43.8 MB) & Docker Ops",
+      "guide_url": "https://vpsfolio.com/compare/freshrss-vs-miniflux/",
+      "source_slugs": [
+        "self-host-freshrss-docker-compose",
+        "self-host-miniflux-docker"
+      ]
+    },
+    {
+      "slug": "homepage-vs-glance",
+      "title": "Homepage vs Glance: Measured RAM (155.9 vs 21.6 MB) & Docker Ops",
+      "guide_url": "https://vpsfolio.com/compare/homepage-vs-glance/",
+      "source_slugs": [
+        "self-host-homepage-dashboard-docker-compose",
+        "glance-dashboard-docker-self-hosting"
+      ]
+    },
+    {
+      "slug": "linkwarden-vs-wallabag",
+      "title": "Linkwarden vs Wallabag: Measured RAM (550 vs 96 MB) & Docker Ops",
+      "guide_url": "https://vpsfolio.com/compare/linkwarden-vs-wallabag/",
+      "source_slugs": [
+        "self-host-linkwarden-docker-compose",
+        "wallabag-docker-self-hosting"
+      ]
+    },
+    {
+      "slug": "mealie-vs-tandoor-recipes",
+      "title": "Mealie vs Tandoor Recipes: Measured RAM (285 vs 886 MB) & Docker Ops",
+      "guide_url": "https://vpsfolio.com/compare/mealie-vs-tandoor-recipes/",
+      "source_slugs": [
+        "mealie-docker-self-hosted-recipe-manager",
+        "tandoor-recipes-docker-compose"
+      ]
+    },
+    {
+      "slug": "searxng-vs-whoogle",
+      "title": "SearXNG vs Whoogle: Measured RAM (138.6 vs 127.1 MB) & Docker Ops",
+      "guide_url": "https://vpsfolio.com/compare/searxng-vs-whoogle/",
+      "source_slugs": [
+        "searxng-docker-self-hosting",
+        "self-host-whoogle-search-docker"
+      ]
+    },
+    {
+      "slug": "wikijs-vs-docmost",
+      "title": "Wiki.js vs Docmost: Measured RAM (128.4 vs 372.7 MB) & Docker Ops",
+      "guide_url": "https://vpsfolio.com/compare/wikijs-vs-docmost/",
+      "source_slugs": [
+        "wikijs-docker-compose-postgresql",
+        "self-host-docmost-docker-compose"
+      ]
+    },
+    {
+      "slug": "nocodb-vs-directus",
+      "title": "NocoDB vs Directus: Measured RAM (838.8 vs 262.3 MB) & Docker Ops",
+      "guide_url": "https://vpsfolio.com/compare/nocodb-vs-directus/",
+      "source_slugs": [
+        "self-host-nocodb-docker-compose-postgres",
+        "self-host-directus-docker-compose"
+      ]
+    },
+    {
+      "slug": "memos-vs-vikunja",
+      "title": "Memos vs Vikunja: Measured RAM (18.5 vs 76.5 MB) & Docker Ops",
+      "guide_url": "https://vpsfolio.com/compare/memos-vs-vikunja/",
+      "source_slugs": [
+        "self-host-memos-docker-compose",
+        "self-host-vikunja-docker-compose"
+      ]
+    },
+    {
+      "slug": "ntfy-vs-gotify",
+      "title": "ntfy vs Gotify: Measured RAM (18.8 vs 9.9 MB)",
+      "guide_url": "https://vpsfolio.com/compare/ntfy-vs-gotify/",
+      "source_slugs": [
+        "self-host-ntfy-docker-push-notifications",
+        "gotify-docker-self-hosting"
+      ]
+    },
+    {
+      "slug": "actual-budget-vs-firefly-iii",
+      "title": "Actual Budget vs Firefly III: Measured RAM (148.4 vs 187.7 MB)",
+      "guide_url": "https://vpsfolio.com/compare/actual-budget-vs-firefly-iii/",
+      "source_slugs": [
+        "self-host-actual-budget-docker",
+        "self-host-firefly-iii-docker-compose"
+      ]
+    }
+  ]
+}

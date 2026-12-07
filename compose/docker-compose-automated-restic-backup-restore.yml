@@ -1,0 +1,81 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-appdb}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  pg-dumper:
+    image: postgres:16-alpine
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER:-app}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB:-appdb}
+    volumes:
+      - backup_staging:/staging
+    configs:
+      - source: dump_script
+        target: /usr/local/bin/dump.sh
+        mode: 0755
+    entrypoint: ["/bin/sh", "/usr/local/bin/dump.sh"]
+    restart: "no"
+
+  backup-verify:
+    image: restic/restic:0.17.3
+    depends_on:
+      pg-dumper:
+        condition: service_completed_successfully
+    environment:
+      RESTIC_REPOSITORY: ${RESTIC_REPOSITORY:-/repo}
+      RESTIC_PASSWORD: ${RESTIC_PASSWORD}
+    volumes:
+      - backup_staging:/staging:ro
+      - restic_repo:/repo
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        restic snapshots >/dev/null 2>&1 || restic init
+        restic backup /staging
+        restic check --read-data
+        rm -rf /tmp/restore-test
+        restic restore latest --target /tmp/restore-test
+        test -s /tmp/restore-test/staging/appdb.sql
+        grep -q 'restic-marker' /tmp/restore-test/staging/appdb.sql
+        echo "backup-verify: snapshot, check, and restore OK"
+    restart: "no"
+
+configs:
+  dump_script:
+    content: |
+      #!/bin/sh
+      set -eu
+      psql -v ON_ERROR_STOP=1 <<'SQL'
+      CREATE TABLE IF NOT EXISTS restic_marker (
+        id integer PRIMARY KEY,
+        note text NOT NULL
+      );
+      INSERT INTO restic_marker (id, note)
+      VALUES (1, 'restic-marker')
+      ON CONFLICT (id) DO UPDATE SET note = EXCLUDED.note;
+      SQL
+      pg_dump -Fp -f /staging/appdb.sql
+      test -s /staging/appdb.sql
+      echo "pg-dumper: wrote $(wc -c < /staging/appdb.sql) bytes to /staging/appdb.sql"
+
+volumes:
+  pg_data:
+  backup_staging:
+  restic_repo:

@@ -1,0 +1,68 @@
+services:
+  nocodb:
+    image: nocodb/nocodb:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NC_DB: "pg://db:5432?u=${DB_USER:-nocodb}&p=${DB_PASSWORD}&d=${DB_NAME:-nocodb}"
+      NC_REDIS_URL: redis://redis:6379
+      NC_SITE_URL: ${NC_SITE_URL:-http://localhost:8080}
+      NC_AUTH_JWT_SECRET: ${NC_AUTH_JWT_SECRET}
+      NC_SECURE_ATTACHMENTS: "true"
+      NC_DISABLE_MUX: "true"
+      NODE_OPTIONS: --max-old-space-size=1024
+      TZ: ${TZ:-UTC}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - nocodb_data:/usr/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --tries=1 --spider http://localhost:8080/api/v1/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - nocodb-network
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-nocodb}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME:-nocodb}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - nocodb_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-nocodb} -d ${DB_NAME:-nocodb}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - nocodb-network
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - nocodb-network
+
+networks:
+  nocodb-network:
+    driver: bridge
+
+volumes:
+  nocodb_data:
+  nocodb_db:

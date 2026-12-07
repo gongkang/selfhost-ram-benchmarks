@@ -1,0 +1,14 @@
+services:
+  memos:
+    image: neosmemo/memos:${MEMOS_TAG:-stable}
+    container_name: memos
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MEMOS_PORT:-5230}:5230"
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - memos_data:/var/opt/memos
+
+volumes:
+  memos_data:

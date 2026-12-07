@@ -1,0 +1,101 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CADDY_HTTP_PORT:-18080}:80"
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    depends_on:
+      - gitea
+      - uptime-kuma
+      - miniflux
+
+  gitea:
+    image: gitea/gitea:1.22
+    container_name: gitea
+    restart: unless-stopped
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+      TZ: ${TZ:-UTC}
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__database__PATH: /data/gitea/gitea.db
+      GITEA__server__DOMAIN: ${GITEA_DOMAIN:-git.local}
+      GITEA__server__ROOT_URL: http://${GITEA_DOMAIN:-git.local}/
+      GITEA__server__SSH_DOMAIN: ${GITEA_DOMAIN:-git.local}
+      GITEA__server__SSH_PORT: ${GITEA_SSH_PORT:-2222}
+      GITEA__server__HTTP_PORT: 3000
+      GITEA__server__PROTOCOL: http
+      GITEA__security__SECRET_KEY: ${GITEA_SECRET_KEY}
+      GITEA__security__INTERNAL_TOKEN: ${GITEA_INTERNAL_TOKEN}
+      GITEA__oauth2__JWT_SECRET: ${GITEA_JWT_SECRET}
+      GITEA__service__DISABLE_REGISTRATION: "true"
+    volumes:
+      - gitea_data:/data
+    ports:
+      - "127.0.0.1:${GITEA_SSH_PORT:-2222}:22"
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    restart: always
+    volumes:
+      - uptime-kuma:/app/data
+
+  miniflux-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: miniflux
+      POSTGRES_PASSWORD: ${MINIFLUX_DB_PASSWORD}
+      POSTGRES_DB: miniflux
+      TZ: ${TZ:-UTC}
+    volumes:
+      - miniflux-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U miniflux -d miniflux"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  miniflux:
+    image: miniflux/miniflux:latest
+    restart: unless-stopped
+    depends_on:
+      miniflux-db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://miniflux:${MINIFLUX_DB_PASSWORD}@miniflux-db:5432/miniflux?sslmode=disable
+      RUN_MIGRATIONS: "1"
+      BASE_URL: http://${MINIFLUX_DOMAIN:-rss.local}/
+      LISTEN_ADDR: 0.0.0.0:8080
+      TZ: ${TZ:-UTC}
+    volumes:
+      - miniflux-data:/var/lib/miniflux
+
+configs:
+  caddyfile:
+    content: |
+      {
+        auto_https off
+      }
+
+      http://git.local {
+        reverse_proxy gitea:3000
+      }
+
+      http://status.local {
+        reverse_proxy uptime-kuma:3001
+      }
+
+      http://rss.local {
+        reverse_proxy miniflux:8080
+      }
+
+volumes:
+  gitea_data:
+  uptime-kuma:
+  miniflux-db:
+  miniflux-data:

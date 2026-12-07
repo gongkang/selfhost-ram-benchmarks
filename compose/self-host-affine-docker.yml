@@ -1,0 +1,80 @@
+services:
+  affine:
+    image: ghcr.io/toeverything/affine:stable
+    container_name: affine_server
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      affine_migration:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:3010:3010"
+    environment:
+      REDIS_SERVER_HOST: redis
+      REDIS_SERVER_PORT: 6379
+      DATABASE_URL: postgresql://${DB_USER:-affine}:${DB_PASSWORD}@postgres:5432/${DB_NAME:-affine}
+      DEPLOYMENT_TYPE: selfhosted
+      AFFINE_SERVER_HOST: ${AFFINE_SERVER_HOST:-localhost}
+      AFFINE_SERVER_HTTPS: ${AFFINE_SERVER_HTTPS:-false}
+      AFFINE_SERVER_PORT: 3010
+      TZ: ${TZ:-UTC}
+    volumes:
+      - affine_storage:/root/.affine/storage
+      - affine_config:/root/.affine/config
+
+  affine_migration:
+    image: ghcr.io/toeverything/affine:stable
+    container_name: affine_migration_job
+    command: ["sh", "-c", "node ./scripts/self-host-predeploy.js"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      REDIS_SERVER_HOST: redis
+      REDIS_SERVER_PORT: 6379
+      DATABASE_URL: postgresql://${DB_USER:-affine}:${DB_PASSWORD}@postgres:5432/${DB_NAME:-affine}
+      DEPLOYMENT_TYPE: selfhosted
+    volumes:
+      - affine_storage:/root/.affine/storage
+      - affine_config:/root/.affine/config
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: affine_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-affine}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME:-affine}
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+      TZ: ${TZ:-UTC}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-affine} -d ${DB_NAME:-affine}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: affine_redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  affine_storage:
+  affine_config:
+  postgres_data:
+  redis_data:

@@ -1,0 +1,12 @@
+services:
+  linkding:
+    container_name: "${LD_CONTAINER_NAME:-linkding}"
+    image: sissbruecker/linkding:${LD_IMAGE_TAG:-latest}
+    ports:
+      - "${LD_HOST_PORT:-9090}:9090"
+    volumes:
+      - "${LD_HOST_DATA_DIR:-./data}:/etc/linkding/data"
+    environment:
+      - LD_SUPERUSER_NAME=${LD_SUPERUSER_NAME:-}
+      - LD_SUPERUSER_PASSWORD=${LD_SUPERUSER_PASSWORD:-}
+    restart: unless-stopped

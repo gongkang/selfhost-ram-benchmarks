@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: miniflux
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: miniflux
+      TZ: ${TZ:-UTC}
+    volumes:
+      - miniflux-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U miniflux -d miniflux"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  miniflux:
+    image: miniflux/miniflux:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      DATABASE_URL: postgres://miniflux:${POSTGRES_PASSWORD}@db:5432/miniflux?sslmode=disable
+      RUN_MIGRATIONS: "1"
+      BASE_URL: ${BASE_URL:-http://localhost:8080}
+      LISTEN_ADDR: 0.0.0.0:8080
+      TZ: ${TZ:-UTC}
+    volumes:
+      - miniflux-data:/var/lib/miniflux
+
+volumes:
+  miniflux-db:
+  miniflux-data:

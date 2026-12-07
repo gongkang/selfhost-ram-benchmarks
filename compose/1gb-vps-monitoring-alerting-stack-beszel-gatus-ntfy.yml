@@ -1,0 +1,87 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CADDY_HTTP_PORT:-18080}:80"
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - beszel
+      - gatus
+      - ntfy
+
+  beszel:
+    image: henrygd/beszel:latest
+    restart: unless-stopped
+    environment:
+      APP_URL: ${BESZEL_APP_URL:-http://beszel.local}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - beszel_data:/beszel_data
+    healthcheck:
+      test: ["CMD", "/beszel", "health", "--url", "http://localhost:8090"]
+      interval: 120s
+      start_period: 10s
+      timeout: 5s
+
+  gatus:
+    image: ghcr.io/twin/gatus:stable
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      GATUS_LOG_LEVEL: ${GATUS_LOG_LEVEL:-INFO}
+      GATUS_CONFIG_PATH: ${GATUS_CONFIG_PATH:-/config/config.yaml}
+    volumes:
+      - gatus_config:/config
+      - gatus_data:/data
+
+  ntfy:
+    image: binwiederhier/ntfy:latest
+    command: serve
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      NTFY_BASE_URL: ${NTFY_BASE_URL:-http://ntfy.local}
+      NTFY_CACHE_FILE: /var/cache/ntfy/cache.db
+      NTFY_CACHE_DURATION: ${NTFY_CACHE_DURATION:-12h}
+      NTFY_AUTH_FILE: /var/cache/ntfy/user.db
+      NTFY_AUTH_DEFAULT_ACCESS: ${NTFY_AUTH_DEFAULT_ACCESS:-deny-all}
+      NTFY_ENABLE_SIGNUP: ${NTFY_ENABLE_SIGNUP:-false}
+      NTFY_BEHIND_PROXY: ${NTFY_BEHIND_PROXY:-true}
+      NTFY_ATTACHMENT_CACHE_DIR: /var/cache/ntfy/attachments
+    volumes:
+      - ntfy_cache:/var/cache/ntfy
+      - ntfy_etc:/etc/ntfy
+
+configs:
+  caddyfile:
+    content: |
+      {
+        auto_https off
+      }
+
+      http://beszel.local {
+        reverse_proxy beszel:8090
+      }
+
+      http://status.local {
+        reverse_proxy gatus:8080
+      }
+
+      http://ntfy.local {
+        reverse_proxy ntfy:80
+      }
+
+volumes:
+  caddy_data:
+  caddy_config:
+  beszel_data:
+  gatus_config:
+  gatus_data:
+  ntfy_cache:
+  ntfy_etc:

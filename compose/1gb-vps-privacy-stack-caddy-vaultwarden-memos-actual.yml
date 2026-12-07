@@ -1,0 +1,88 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CADDY_HTTP_PORT:-18080}:80"
+    environment:
+      VAULT_HOST: ${VAULT_HOST:-vault.local}
+      MEMOS_HOST: ${MEMOS_HOST:-memos.local}
+      BUDGET_HOST: ${BUDGET_HOST:-budget.local}
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - vaultwarden
+      - memos
+      - actual
+
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${VAULT_DOMAIN:-http://vault.local}
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+      PUSH_INSTALLATION_KEY: ${PUSH_INSTALLATION_KEY:-}
+      SIGNUPS_ALLOWED: ${SIGNUPS_ALLOWED:-true}
+      TZ: ${TZ:-UTC}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      ENABLE_WEBSOCKET: "true"
+      IP_HEADER: X-Real-IP
+      IP_HEADER_TRUSTED_PROXIES: local
+    volumes:
+      - vaultwarden_data:/data
+
+  memos:
+    image: neosmemo/memos:${MEMOS_TAG:-stable}
+    container_name: memos
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - memos_data:/var/opt/memos
+
+  actual:
+    image: actualbudget/actual-server:latest
+    container_name: actual
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - actual_data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5006/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+configs:
+  caddyfile:
+    content: |
+      {
+        auto_https off
+      }
+
+      http://vault.local {
+        reverse_proxy vaultwarden:80
+      }
+
+      http://memos.local {
+        reverse_proxy memos:5230
+      }
+
+      http://budget.local {
+        reverse_proxy actual:5006
+      }
+
+volumes:
+  caddy_data:
+  caddy_config:
+  vaultwarden_data:
+  memos_data:
+  actual_data:
