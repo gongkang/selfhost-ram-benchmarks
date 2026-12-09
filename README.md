@@ -6,11 +6,11 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 - **VPS RAM sizing calculator:** [https://vpsfolio.com/calculator/](https://vpsfolio.com/calculator/)
 - **Verification methodology:** [https://vpsfolio.com/method/](https://vpsfolio.com/method/)
 - **Machine-readable datasets:** [`benchmarks.json`](benchmarks.json) · [`benchmarks.csv`](benchmarks.csv)
-- **Snapshot generated:** `2026-12-07T06:23:54+00:00`
+- **Snapshot generated:** `2026-12-09T10:33:37+00:00`
 
 ## Key Findings
 
-- **Coverage:** **48** verified single-app Compose stacks, **8** verified multi-app & infrastructure stacks, and **12** head-to-head comparisons.
+- **Coverage:** **48** verified single-app Compose stacks, **9** verified multi-app & infrastructure stacks, and **14** head-to-head comparisons.
 - **Median idle RAM (single-app):** **143.5 MB**
 - **Range:** **Silverbullet** (2.2 MB) to **Karakeep** (1001.4 MB).
 - **1 GB VPS fit (`<= 350 MB` idle):** **37/48 (77.1%)** fit comfortably on a 1 GB VPS; **9** need a 2 GB VPS (`351–900 MB`); **2** need 4 GB+ (`> 900 MB`).
@@ -88,6 +88,7 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 | 1 GB VPS Monitoring & Alerting Stack Behind Caddy 2 | stack | 61.8 MB | 4 | 51.5s | 1 GB VPS | [compose.yml](compose/1gb-vps-monitoring-alerting-stack-beszel-gatus-ntfy.yml) | [Guide](https://vpsfolio.com/stacks/1gb-vps-monitoring-alerting-stack-beszel-gatus-ntfy/) |
 | Shared Caddy 2 Reverse Proxy for Multiple Self-Hosted Docker Apps | infra | 79.6 MB | 3 | 102.6s | 1 GB VPS | [compose.yml](compose/shared-caddy-reverse-proxy-multiple-docker-apps.yml) | [Guide](https://vpsfolio.com/stacks/shared-caddy-reverse-proxy-multiple-docker-apps/) |
 | 1 GB VPS Privacy Stack: Caddy 2, Vaultwarden, Memos, and Actual Budget | stack | 173.9 MB | 4 | 99.9s | 1 GB VPS | [compose.yml](compose/1gb-vps-privacy-stack-caddy-vaultwarden-memos-actual.yml) | [Guide](https://vpsfolio.com/stacks/1gb-vps-privacy-stack-caddy-vaultwarden-memos-actual/) |
+| 1 GB VPS Reading & Bookmarks Stack | stack | 288.1 MB | 7 | 114.3s | 1 GB VPS | [compose.yml](compose/1gb-vps-reading-bookmarks-stack-freshrss-linkding-wallabag.yml) | [Guide](https://vpsfolio.com/stacks/1gb-vps-reading-bookmarks-stack-freshrss-linkding-wallabag/) |
 | Shared PostgreSQL Container vs Per-App Databases in Docker Compose (Measured) | infra | 401.5 MB | 4 | 113.0s | 2 GB VPS | [compose.yml](compose/shared-postgres-container-vs-separate-databases-docker.yml) | [Guide](https://vpsfolio.com/stacks/shared-postgres-container-vs-separate-databases-docker/) |
 | 1 GB VPS Indie Dev Stack: Gitea, Uptime Kuma, and Miniflux Behind Caddy 2 | stack | 451.1 MB | 5 | 153.5s | 2 GB VPS | [compose.yml](compose/1gb-vps-indie-dev-stack-caddy-gitea-uptime-kuma-miniflux.yml) | [Guide](https://vpsfolio.com/stacks/1gb-vps-indie-dev-stack-caddy-gitea-uptime-kuma-miniflux/) |
 | 2 GB VPS Automation & Utility Hub: n8n, Actual Budget, Uptime Kuma, and Vaultwarden | stack | 678.3 MB | 5 | 100.6s | 2 GB VPS | [compose.yml](compose/2gb-vps-automation-hub-caddy-n8n-actual-uptime-kuma-vaultwarden.yml) | [Guide](https://vpsfolio.com/stacks/2gb-vps-automation-hub-caddy-n8n-actual-uptime-kuma-vaultwarden/) |
@@ -106,6 +107,8 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 - [Memos vs Vikunja: Measured RAM (18.5 vs 76.5 MB) & Docker Ops](https://vpsfolio.com/compare/memos-vs-vikunja/)
 - [ntfy vs Gotify: Measured RAM (18.8 vs 9.9 MB)](https://vpsfolio.com/compare/ntfy-vs-gotify/)
 - [Actual Budget vs Firefly III: Measured RAM (148.4 vs 187.7 MB)](https://vpsfolio.com/compare/actual-budget-vs-firefly-iii/)
+- [Uptime Kuma vs Gatus: Measured RAM (206.5 vs 11.4 MB)](https://vpsfolio.com/compare/uptime-kuma-vs-gatus/)
+- [Uptime Kuma vs Beszel: Measured RAM (206.5 vs 16.3 MB)](https://vpsfolio.com/compare/uptime-kuma-vs-beszel/)
 
 ## Quickstart: Reproduce Locally
 

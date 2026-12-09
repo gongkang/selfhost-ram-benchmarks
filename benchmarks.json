@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-07T06:23:54+00:00",
+  "generated_at": "2026-12-09T10:33:37+00:00",
   "repository_url": "https://github.com/gongkang/selfhost-ram-benchmarks",
   "site_url": "https://vpsfolio.com",
   "methodology_url": "https://vpsfolio.com/method/",
   "summary": {
     "total_apps": 48,
-    "total_stacks": 8,
-    "total_comparisons": 12,
+    "total_stacks": 9,
+    "total_comparisons": 14,
     "median_ram_mb": 143.5,
     "lightest": {
       "app_name": "Silverbullet",
@@ -1485,6 +1485,17 @@
       "compose_file": "compose/1gb-vps-privacy-stack-caddy-vaultwarden-memos-actual.yml"
     },
     {
+      "slug": "1gb-vps-reading-bookmarks-stack-freshrss-linkding-wallabag",
+      "title": "1 GB VPS Reading & Bookmarks Stack",
+      "kind": "stack",
+      "verified_ram_mb": 288.1,
+      "containers": 7,
+      "startup_s": 114.3,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/stacks/1gb-vps-reading-bookmarks-stack-freshrss-linkding-wallabag/",
+      "compose_file": "compose/1gb-vps-reading-bookmarks-stack-freshrss-linkding-wallabag.yml"
+    },
+    {
       "slug": "shared-postgres-container-vs-separate-databases-docker",
       "title": "Shared PostgreSQL Container vs Per-App Databases in Docker Compose (Measured)",
       "kind": "infra",
@@ -1625,6 +1636,24 @@
       "source_slugs": [
         "self-host-actual-budget-docker",
         "self-host-firefly-iii-docker-compose"
+      ]
+    },
+    {
+      "slug": "uptime-kuma-vs-gatus",
+      "title": "Uptime Kuma vs Gatus: Measured RAM (206.5 vs 11.4 MB)",
+      "guide_url": "https://vpsfolio.com/compare/uptime-kuma-vs-gatus/",
+      "source_slugs": [
+        "self-host-uptime-kuma-docker-vps",
+        "self-host-gatus-docker-health-dashboard"
+      ]
+    },
+    {
+      "slug": "uptime-kuma-vs-beszel",
+      "title": "Uptime Kuma vs Beszel: Measured RAM (206.5 vs 16.3 MB)",
+      "guide_url": "https://vpsfolio.com/compare/uptime-kuma-vs-beszel/",
+      "source_slugs": [
+        "self-host-uptime-kuma-docker-vps",
+        "self-host-beszel-docker-monitoring"
       ]
     }
   ]
