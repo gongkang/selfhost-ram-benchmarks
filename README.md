@@ -6,14 +6,14 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 - **VPS RAM sizing calculator:** [https://vpsfolio.com/calculator/](https://vpsfolio.com/calculator/)
 - **Verification methodology:** [https://vpsfolio.com/method/](https://vpsfolio.com/method/)
 - **Machine-readable datasets:** [`benchmarks.json`](benchmarks.json) · [`benchmarks.csv`](benchmarks.csv)
-- **Snapshot generated:** `2026-12-09T10:33:37+00:00`
+- **Snapshot generated:** `2026-12-11T02:31:20+00:00`
 
 ## Key Findings
 
-- **Coverage:** **48** verified single-app Compose stacks, **9** verified multi-app & infrastructure stacks, and **14** head-to-head comparisons.
-- **Median idle RAM (single-app):** **143.5 MB**
+- **Coverage:** **49** verified single-app Compose stacks, **9** verified multi-app & infrastructure stacks, and **14** head-to-head comparisons.
+- **Median idle RAM (single-app):** **138.6 MB**
 - **Range:** **Silverbullet** (2.2 MB) to **Karakeep** (1001.4 MB).
-- **1 GB VPS fit (`<= 350 MB` idle):** **37/48 (77.1%)** fit comfortably on a 1 GB VPS; **9** need a 2 GB VPS (`351–900 MB`); **2** need 4 GB+ (`> 900 MB`).
+- **1 GB VPS fit (`<= 350 MB` idle):** **38/49 (77.6%)** fit comfortably on a 1 GB VPS; **9** need a 2 GB VPS (`351–900 MB`); **2** need 4 GB+ (`> 900 MB`).
 
 ### Biggest Same-Category Idle RAM Gaps
 
@@ -41,6 +41,7 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 | ntfy | Communication | 18.8 MB | 1 | 44.8s | 1 GB VPS | [compose.yml](compose/self-host-ntfy-docker-push-notifications.yml) | [Guide](https://vpsfolio.com/self-host-ntfy-docker-push-notifications/) |
 | Glance | Productivity | 21.6 MB | 1 | 37.6s | 1 GB VPS | [compose.yml](compose/glance-dashboard-docker-self-hosting.yml) | [Guide](https://vpsfolio.com/glance-dashboard-docker-self-hosting/) |
 | Navidrome | Media | 26.1 MB | 1 | 55.8s | 1 GB VPS | [compose.yml](compose/navidrome-docker-self-hosting.yml) | [Guide](https://vpsfolio.com/navidrome-docker-self-hosting/) |
+| Sftpgo | DevTools | 28.9 MB | 1 | 647.7s | 1 GB VPS | [compose.yml](compose/self-host-sftpgo-docker.yml) | [Guide](https://vpsfolio.com/self-host-sftpgo-docker/) |
 | Filebrowser | Productivity | 30.6 MB | 2 | 61.3s | 1 GB VPS | [compose.yml](compose/filebrowser-docker-self-host.yml) | [Guide](https://vpsfolio.com/filebrowser-docker-self-host/) |
 | Miniflux | Productivity | 43.8 MB | 2 | 76.4s | 1 GB VPS | [compose.yml](compose/self-host-miniflux-docker.yml) | [Guide](https://vpsfolio.com/self-host-miniflux-docker/) |
 | FreshRSS | Productivity | 53.5 MB | 2 | 59.5s | 1 GB VPS | [compose.yml](compose/self-host-freshrss-docker-compose.yml) | [Guide](https://vpsfolio.com/self-host-freshrss-docker-compose/) |

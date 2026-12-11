@@ -10,6 +10,7 @@ self-host-memos-docker-compose,Memos,https://github.com/usememos/memos,Productiv
 self-host-ntfy-docker-push-notifications,ntfy,https://github.com/binwiederhier/ntfy,Communication,18.8,1,44.8,1gb-vps,https://vpsfolio.com/self-host-ntfy-docker-push-notifications/,compose/self-host-ntfy-docker-push-notifications.yml
 glance-dashboard-docker-self-hosting,Glance,https://github.com/glanceapp/glance,Productivity,21.6,1,37.6,1gb-vps,https://vpsfolio.com/glance-dashboard-docker-self-hosting/,compose/glance-dashboard-docker-self-hosting.yml
 navidrome-docker-self-hosting,Navidrome,https://github.com/navidrome/navidrome,Media,26.1,1,55.8,1gb-vps,https://vpsfolio.com/navidrome-docker-self-hosting/,compose/navidrome-docker-self-hosting.yml
+self-host-sftpgo-docker,Sftpgo,https://github.com/drakkan/sftpgo,DevTools,28.9,1,647.7,1gb-vps,https://vpsfolio.com/self-host-sftpgo-docker/,compose/self-host-sftpgo-docker.yml
 filebrowser-docker-self-host,Filebrowser,https://github.com/filebrowser/filebrowser,Productivity,30.6,2,61.3,1gb-vps,https://vpsfolio.com/filebrowser-docker-self-host/,compose/filebrowser-docker-self-host.yml
 self-host-miniflux-docker,Miniflux,https://github.com/miniflux/v2,Productivity,43.8,2,76.4,1gb-vps,https://vpsfolio.com/self-host-miniflux-docker/,compose/self-host-miniflux-docker.yml
 self-host-freshrss-docker-compose,FreshRSS,https://github.com/FreshRSS/FreshRSS,Productivity,53.5,2,59.5,1gb-vps,https://vpsfolio.com/self-host-freshrss-docker-compose/,compose/self-host-freshrss-docker-compose.yml
