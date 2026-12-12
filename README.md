@@ -6,14 +6,14 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 - **VPS RAM sizing calculator:** [https://vpsfolio.com/calculator/](https://vpsfolio.com/calculator/)
 - **Verification methodology:** [https://vpsfolio.com/method/](https://vpsfolio.com/method/)
 - **Machine-readable datasets:** [`benchmarks.json`](benchmarks.json) · [`benchmarks.csv`](benchmarks.csv)
-- **Snapshot generated:** `2026-12-11T02:31:20+00:00`
+- **Snapshot generated:** `2026-12-12T06:16:17+00:00`
 
 ## Key Findings
 
-- **Coverage:** **49** verified single-app Compose stacks, **9** verified multi-app & infrastructure stacks, and **14** head-to-head comparisons.
-- **Median idle RAM (single-app):** **138.6 MB**
+- **Coverage:** **51** verified single-app Compose stacks, **10** verified multi-app & infrastructure stacks, and **15** head-to-head comparisons.
+- **Median idle RAM (single-app):** **130.0 MB**
 - **Range:** **Silverbullet** (2.2 MB) to **Karakeep** (1001.4 MB).
-- **1 GB VPS fit (`<= 350 MB` idle):** **38/49 (77.6%)** fit comfortably on a 1 GB VPS; **9** need a 2 GB VPS (`351–900 MB`); **2** need 4 GB+ (`> 900 MB`).
+- **1 GB VPS fit (`<= 350 MB` idle):** **40/51 (78.4%)** fit comfortably on a 1 GB VPS; **9** need a 2 GB VPS (`351–900 MB`); **2** need 4 GB+ (`> 900 MB`).
 
 ### Biggest Same-Category Idle RAM Gaps
 
@@ -45,9 +45,11 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 | Filebrowser | Productivity | 30.6 MB | 2 | 61.3s | 1 GB VPS | [compose.yml](compose/filebrowser-docker-self-host.yml) | [Guide](https://vpsfolio.com/filebrowser-docker-self-host/) |
 | Miniflux | Productivity | 43.8 MB | 2 | 76.4s | 1 GB VPS | [compose.yml](compose/self-host-miniflux-docker.yml) | [Guide](https://vpsfolio.com/self-host-miniflux-docker/) |
 | FreshRSS | Productivity | 53.5 MB | 2 | 59.5s | 1 GB VPS | [compose.yml](compose/self-host-freshrss-docker-compose.yml) | [Guide](https://vpsfolio.com/self-host-freshrss-docker-compose/) |
+| Gogs | DevTools | 64.7 MB | 2 | 212.0s | 1 GB VPS | [compose.yml](compose/self-host-gogs-docker.yml) | [Guide](https://vpsfolio.com/self-host-gogs-docker/) |
 | TriliumNext | Productivity | 64.8 MB | 1 | 57.2s | 1 GB VPS | [compose.yml](compose/triliumnext-trilium-docker-compose.yml) | [Guide](https://vpsfolio.com/triliumnext-trilium-docker-compose/) |
 | Audiobookshelf | Media | 75.3 MB | 1 | 38.0s | 1 GB VPS | [compose.yml](compose/self-host-audiobookshelf-docker.yml) | [Guide](https://vpsfolio.com/self-host-audiobookshelf-docker/) |
 | Vikunja | Productivity | 76.5 MB | 3 | 48.2s | 1 GB VPS | [compose.yml](compose/self-host-vikunja-docker-compose.yml) | [Guide](https://vpsfolio.com/self-host-vikunja-docker-compose/) |
+| Hedgedoc | Productivity | 86.0 MB | 2 | 78.2s | 1 GB VPS | [compose.yml](compose/hedgedoc-docker-compose-self-hosting.yml) | [Guide](https://vpsfolio.com/hedgedoc-docker-compose-self-hosting/) |
 | Listmonk | Communication | 94.8 MB | 2 | 55.3s | 1 GB VPS | [compose.yml](compose/listmonk-docker-self-hosting.yml) | [Guide](https://vpsfolio.com/listmonk-docker-self-hosting/) |
 | Wallabag | Productivity | 95.5 MB | 3 | 149.5s | 1 GB VPS | [compose.yml](compose/wallabag-docker-self-hosting.yml) | [Guide](https://vpsfolio.com/wallabag-docker-self-hosting/) |
 | changedetection.io | DevTools | 104.6 MB | 1 | 125.0s | 1 GB VPS | [compose.yml](compose/self-host-changedetection-io-docker.yml) | [Guide](https://vpsfolio.com/self-host-changedetection-io-docker/) |
@@ -86,6 +88,7 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | Automated Docker Compose Backups with Restic: Verified Snapshot and Restore | infra | 24.9 MB | 3 | 49.9s | 1 GB VPS | [compose.yml](compose/docker-compose-automated-restic-backup-restore.yml) | [Guide](https://vpsfolio.com/stacks/docker-compose-automated-restic-backup-restore/) |
 | Homelab Essentials: Vaultwarden, Gotify & Gatus on a 1 GB VPS with Caddy | stack | 39.5 MB | 4 | 116.7s | 1 GB VPS | [compose.yml](compose/homelab-essentials-1gb-vps-caddy.yml) | [Guide](https://vpsfolio.com/stacks/homelab-essentials-1gb-vps-caddy/) |
+| Docker Compose Healthchecks & depends_on | infra | 42.2 MB | 4 | 77.5s | 1 GB VPS | [compose.yml](compose/docker-compose-healthcheck-depends-on-startup-order.yml) | [Guide](https://vpsfolio.com/stacks/docker-compose-healthcheck-depends-on-startup-order/) |
 | 1 GB VPS Monitoring & Alerting Stack Behind Caddy 2 | stack | 61.8 MB | 4 | 51.5s | 1 GB VPS | [compose.yml](compose/1gb-vps-monitoring-alerting-stack-beszel-gatus-ntfy.yml) | [Guide](https://vpsfolio.com/stacks/1gb-vps-monitoring-alerting-stack-beszel-gatus-ntfy/) |
 | Shared Caddy 2 Reverse Proxy for Multiple Self-Hosted Docker Apps | infra | 79.6 MB | 3 | 102.6s | 1 GB VPS | [compose.yml](compose/shared-caddy-reverse-proxy-multiple-docker-apps.yml) | [Guide](https://vpsfolio.com/stacks/shared-caddy-reverse-proxy-multiple-docker-apps/) |
 | 1 GB VPS Privacy Stack: Caddy 2, Vaultwarden, Memos, and Actual Budget | stack | 173.9 MB | 4 | 99.9s | 1 GB VPS | [compose.yml](compose/1gb-vps-privacy-stack-caddy-vaultwarden-memos-actual.yml) | [Guide](https://vpsfolio.com/stacks/1gb-vps-privacy-stack-caddy-vaultwarden-memos-actual/) |
@@ -110,6 +113,7 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 - [Actual Budget vs Firefly III: Measured RAM (148.4 vs 187.7 MB)](https://vpsfolio.com/compare/actual-budget-vs-firefly-iii/)
 - [Uptime Kuma vs Gatus: Measured RAM (206.5 vs 11.4 MB)](https://vpsfolio.com/compare/uptime-kuma-vs-gatus/)
 - [Uptime Kuma vs Beszel: Measured RAM (206.5 vs 16.3 MB)](https://vpsfolio.com/compare/uptime-kuma-vs-beszel/)
+- [Vikunja vs Planka: Measured RAM (76.5 vs 163.7 MB)](https://vpsfolio.com/compare/vikunja-vs-planka/)
 
 ## Quickstart: Reproduce Locally
 

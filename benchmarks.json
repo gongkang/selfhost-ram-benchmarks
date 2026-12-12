@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-11T02:31:20+00:00",
+  "generated_at": "2026-12-12T06:16:17+00:00",
   "repository_url": "https://github.com/gongkang/selfhost-ram-benchmarks",
   "site_url": "https://vpsfolio.com",
   "methodology_url": "https://vpsfolio.com/method/",
   "summary": {
-    "total_apps": 49,
-    "total_stacks": 9,
-    "total_comparisons": 14,
-    "median_ram_mb": 138.6,
+    "total_apps": 51,
+    "total_stacks": 10,
+    "total_comparisons": 15,
+    "median_ram_mb": 130.0,
     "lightest": {
       "app_name": "Silverbullet",
       "slug": "silverbullet-docker-compose-self-hosting",
@@ -18,7 +18,7 @@
       "slug": "self-host-karakeep-docker",
       "verified_ram_mb": 1001.4
     },
-    "fits_1gb_count": 38,
+    "fits_1gb_count": 40,
     "fits_2gb_count": 9,
     "fits_4gb_count": 2,
     "top_same_category_gaps": [
@@ -571,6 +571,36 @@
       "verified_date": "2026-11-24"
     },
     {
+      "slug": "self-host-gogs-docker",
+      "app_name": "Gogs",
+      "repo_url": "https://github.com/gogs/gogs",
+      "category": "DevTools",
+      "verified_ram_mb": 64.7,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "gogs",
+          "image": "gogs/gogs:latest",
+          "ram_mb": 42.8
+        },
+        {
+          "service": "db",
+          "image": "postgres:16-alpine",
+          "ram_mb": 21.9
+        }
+      ],
+      "startup_s": 212.0,
+      "ports": [
+        2222,
+        3000
+      ],
+      "http_status": 302,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-gogs-docker/",
+      "compose_file": "compose/self-host-gogs-docker.yml",
+      "verified_date": "2026-12-11"
+    },
+    {
       "slug": "triliumnext-trilium-docker-compose",
       "app_name": "TriliumNext",
       "repo_url": "https://github.com/TriliumNext/Trilium",
@@ -646,6 +676,35 @@
       "guide_url": "https://vpsfolio.com/self-host-vikunja-docker-compose/",
       "compose_file": "compose/self-host-vikunja-docker-compose.yml",
       "verified_date": "2026-11-30"
+    },
+    {
+      "slug": "hedgedoc-docker-compose-self-hosting",
+      "app_name": "Hedgedoc",
+      "repo_url": "https://github.com/hedgedoc/hedgedoc",
+      "category": "Productivity",
+      "verified_ram_mb": 86.0,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "hedgedoc",
+          "image": "quay.io/hedgedoc/hedgedoc:1.10.2",
+          "ram_mb": 63.3
+        },
+        {
+          "service": "database",
+          "image": "postgres:16-alpine",
+          "ram_mb": 22.7
+        }
+      ],
+      "startup_s": 78.2,
+      "ports": [
+        3000
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/hedgedoc-docker-compose-self-hosting/",
+      "compose_file": "compose/hedgedoc-docker-compose-self-hosting.yml",
+      "verified_date": "2026-12-12"
     },
     {
       "slug": "listmonk-docker-self-hosting",
@@ -1579,6 +1638,17 @@
       "compose_file": "compose/homelab-essentials-1gb-vps-caddy.yml"
     },
     {
+      "slug": "docker-compose-healthcheck-depends-on-startup-order",
+      "title": "Docker Compose Healthchecks & depends_on",
+      "kind": "infra",
+      "verified_ram_mb": 42.2,
+      "containers": 4,
+      "startup_s": 77.5,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/stacks/docker-compose-healthcheck-depends-on-startup-order/",
+      "compose_file": "compose/docker-compose-healthcheck-depends-on-startup-order.yml"
+    },
+    {
       "slug": "1gb-vps-monitoring-alerting-stack-beszel-gatus-ntfy",
       "title": "1 GB VPS Monitoring & Alerting Stack Behind Caddy 2",
       "kind": "stack",
@@ -1781,6 +1851,15 @@
       "source_slugs": [
         "self-host-uptime-kuma-docker-vps",
         "self-host-beszel-docker-monitoring"
+      ]
+    },
+    {
+      "slug": "vikunja-vs-planka",
+      "title": "Vikunja vs Planka: Measured RAM (76.5 vs 163.7 MB)",
+      "guide_url": "https://vpsfolio.com/compare/vikunja-vs-planka/",
+      "source_slugs": [
+        "self-host-vikunja-docker-compose",
+        "planka-docker-self-hosting-kanban"
       ]
     }
   ]

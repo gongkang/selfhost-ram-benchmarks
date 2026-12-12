@@ -14,9 +14,11 @@ self-host-sftpgo-docker,Sftpgo,https://github.com/drakkan/sftpgo,DevTools,28.9,1
 filebrowser-docker-self-host,Filebrowser,https://github.com/filebrowser/filebrowser,Productivity,30.6,2,61.3,1gb-vps,https://vpsfolio.com/filebrowser-docker-self-host/,compose/filebrowser-docker-self-host.yml
 self-host-miniflux-docker,Miniflux,https://github.com/miniflux/v2,Productivity,43.8,2,76.4,1gb-vps,https://vpsfolio.com/self-host-miniflux-docker/,compose/self-host-miniflux-docker.yml
 self-host-freshrss-docker-compose,FreshRSS,https://github.com/FreshRSS/FreshRSS,Productivity,53.5,2,59.5,1gb-vps,https://vpsfolio.com/self-host-freshrss-docker-compose/,compose/self-host-freshrss-docker-compose.yml
+self-host-gogs-docker,Gogs,https://github.com/gogs/gogs,DevTools,64.7,2,212.0,1gb-vps,https://vpsfolio.com/self-host-gogs-docker/,compose/self-host-gogs-docker.yml
 triliumnext-trilium-docker-compose,TriliumNext,https://github.com/TriliumNext/Trilium,Productivity,64.8,1,57.2,1gb-vps,https://vpsfolio.com/triliumnext-trilium-docker-compose/,compose/triliumnext-trilium-docker-compose.yml
 self-host-audiobookshelf-docker,Audiobookshelf,https://github.com/advplyr/audiobookshelf,Media,75.3,1,38.0,1gb-vps,https://vpsfolio.com/self-host-audiobookshelf-docker/,compose/self-host-audiobookshelf-docker.yml
 self-host-vikunja-docker-compose,Vikunja,https://github.com/go-vikunja/vikunja,Productivity,76.5,3,48.2,1gb-vps,https://vpsfolio.com/self-host-vikunja-docker-compose/,compose/self-host-vikunja-docker-compose.yml
+hedgedoc-docker-compose-self-hosting,Hedgedoc,https://github.com/hedgedoc/hedgedoc,Productivity,86.0,2,78.2,1gb-vps,https://vpsfolio.com/hedgedoc-docker-compose-self-hosting/,compose/hedgedoc-docker-compose-self-hosting.yml
 listmonk-docker-self-hosting,Listmonk,https://github.com/knadh/listmonk,Communication,94.8,2,55.3,1gb-vps,https://vpsfolio.com/listmonk-docker-self-hosting/,compose/listmonk-docker-self-hosting.yml
 wallabag-docker-self-hosting,Wallabag,https://github.com/wallabag/wallabag,Productivity,95.5,3,149.5,1gb-vps,https://vpsfolio.com/wallabag-docker-self-hosting/,compose/wallabag-docker-self-hosting.yml
 self-host-changedetection-io-docker,changedetection.io,https://github.com/dgtlmoon/changedetection.io,DevTools,104.6,1,125.0,1gb-vps,https://vpsfolio.com/self-host-changedetection-io-docker/,compose/self-host-changedetection-io-docker.yml

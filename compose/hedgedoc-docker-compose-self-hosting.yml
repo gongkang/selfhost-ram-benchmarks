@@ -1,0 +1,33 @@
+services:
+  database:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hedgedoc
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: hedgedoc
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  hedgedoc:
+    image: quay.io/hedgedoc/hedgedoc:1.10.2
+    restart: unless-stopped
+    depends_on:
+      - database
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      CMD_DOMAIN: ${DOMAIN}
+      CMD_PROTOCOL_USESSL: ${PROTOCOL_USESSL:-true}
+      CMD_URL_ADDPORT: ${URL_ADDPORT:-false}
+      CMD_DB_URL: postgres://hedgedoc:${DB_PASSWORD}@database:5432/hedgedoc
+      CMD_SESSION_SECRET: ${SESSION_SECRET}
+      CMD_ALLOW_ANONYMOUS: ${ALLOW_ANONYMOUS:-false}
+      CMD_ALLOW_FREEURL: ${ALLOW_FREEURL:-false}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - uploads:/hedgedoc/public/uploads
+
+volumes:
+  db_data:
+  uploads:
