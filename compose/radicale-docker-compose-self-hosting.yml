@@ -1,0 +1,16 @@
+name: radicale
+services:
+  radicale:
+    image: ghcr.io/kozea/radicale:stable
+    restart: unless-stopped
+    ports:
+      - "5232:5232"
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - config:/etc/radicale
+      - data:/var/lib/radicale
+
+volumes:
+  config:
+  data:

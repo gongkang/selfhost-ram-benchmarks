@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-12T06:16:17+00:00",
+  "generated_at": "2026-12-13T10:31:08+00:00",
   "repository_url": "https://github.com/gongkang/selfhost-ram-benchmarks",
   "site_url": "https://vpsfolio.com",
   "methodology_url": "https://vpsfolio.com/method/",
   "summary": {
-    "total_apps": 51,
+    "total_apps": 52,
     "total_stacks": 10,
     "total_comparisons": 15,
-    "median_ram_mb": 130.0,
+    "median_ram_mb": 129.2,
     "lightest": {
       "app_name": "Silverbullet",
       "slug": "silverbullet-docker-compose-self-hosting",
@@ -18,7 +18,7 @@
       "slug": "self-host-karakeep-docker",
       "verified_ram_mb": 1001.4
     },
-    "fits_1gb_count": 40,
+    "fits_1gb_count": 41,
     "fits_2gb_count": 9,
     "fits_4gb_count": 2,
     "top_same_category_gaps": [
@@ -482,6 +482,30 @@
       "guide_url": "https://vpsfolio.com/self-host-sftpgo-docker/",
       "compose_file": "compose/self-host-sftpgo-docker.yml",
       "verified_date": "2026-12-10"
+    },
+    {
+      "slug": "radicale-docker-compose-self-hosting",
+      "app_name": "Radicale",
+      "repo_url": "https://github.com/Kozea/Radicale",
+      "category": "Productivity",
+      "verified_ram_mb": 28.9,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "radicale",
+          "image": "ghcr.io/kozea/radicale:stable",
+          "ram_mb": 28.9
+        }
+      ],
+      "startup_s": 37.8,
+      "ports": [
+        5232
+      ],
+      "http_status": 302,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/radicale-docker-compose-self-hosting/",
+      "compose_file": "compose/radicale-docker-compose-self-hosting.yml",
+      "verified_date": "2026-12-13"
     },
     {
       "slug": "filebrowser-docker-self-host",
