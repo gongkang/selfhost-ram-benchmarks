@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-13T10:31:08+00:00",
+  "generated_at": "2026-12-15T02:31:05+00:00",
   "repository_url": "https://github.com/gongkang/selfhost-ram-benchmarks",
   "site_url": "https://vpsfolio.com",
   "methodology_url": "https://vpsfolio.com/method/",
   "summary": {
-    "total_apps": 52,
+    "total_apps": 53,
     "total_stacks": 10,
-    "total_comparisons": 15,
-    "median_ram_mb": 129.2,
+    "total_comparisons": 16,
+    "median_ram_mb": 130.0,
     "lightest": {
       "app_name": "Silverbullet",
       "slug": "silverbullet-docker-compose-self-hosting",
@@ -18,7 +18,7 @@
       "slug": "self-host-karakeep-docker",
       "verified_ram_mb": 1001.4
     },
-    "fits_1gb_count": 41,
+    "fits_1gb_count": 42,
     "fits_2gb_count": 9,
     "fits_4gb_count": 2,
     "top_same_category_gaps": [
@@ -898,6 +898,35 @@
       "guide_url": "https://vpsfolio.com/hyscribe-docker-self-hosting/",
       "compose_file": "compose/hyscribe-docker-self-hosting.yml",
       "verified_date": "2026-12-05"
+    },
+    {
+      "slug": "baikal-docker-compose-self-hosting",
+      "app_name": "Baikal",
+      "repo_url": "https://github.com/sabre-io/Baikal",
+      "category": "Productivity",
+      "verified_ram_mb": 132.2,
+      "containers": 2,
+      "container_breakdown": [
+        {
+          "service": "db",
+          "image": "mariadb:10.11",
+          "ram_mb": 115.0
+        },
+        {
+          "service": "baikal",
+          "image": "ckulka/baikal:latest",
+          "ram_mb": 17.2
+        }
+      ],
+      "startup_s": 64.9,
+      "ports": [
+        8080
+      ],
+      "http_status": 302,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/baikal-docker-compose-self-hosting/",
+      "compose_file": "compose/baikal-docker-compose-self-hosting.yml",
+      "verified_date": "2026-12-14"
     },
     {
       "slug": "searxng-docker-self-hosting",
@@ -1884,6 +1913,15 @@
       "source_slugs": [
         "self-host-vikunja-docker-compose",
         "planka-docker-self-hosting-kanban"
+      ]
+    },
+    {
+      "slug": "karakeep-vs-linkwarden",
+      "title": "Karakeep vs Linkwarden: Measured RAM (1001.4 vs 550.0 MB)",
+      "guide_url": "https://vpsfolio.com/compare/karakeep-vs-linkwarden/",
+      "source_slugs": [
+        "self-host-karakeep-docker",
+        "self-host-linkwarden-docker-compose"
       ]
     }
   ]

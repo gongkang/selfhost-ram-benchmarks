@@ -1,0 +1,35 @@
+services:
+  baikal:
+    image: ckulka/baikal:latest
+    container_name: baikal
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      - TZ=${TZ:-UTC}
+      - BAIKAL_DB_HOST=db
+      - BAIKAL_DB_NAME=${DB_NAME:-baikal}
+      - BAIKAL_DB_USER=${DB_USER:-baikal}
+      - BAIKAL_DB_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - baikal_data:/var/www/baikal/Specific
+      - baikal_config:/var/www/baikal/config
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:10.11
+    container_name: baikal-db
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
+      - MYSQL_DATABASE=${DB_NAME:-baikal}
+      - MYSQL_USER=${DB_USER:-baikal}
+      - MYSQL_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  baikal_data:
+  baikal_config:
+  db_data:

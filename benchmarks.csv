@@ -26,6 +26,7 @@ self-host-changedetection-io-docker,changedetection.io,https://github.com/dgtlmo
 self-host-whoogle-search-docker,Whoogle,https://github.com/benbusby/whoogle-search,Other,127.1,1,90.3,1gb-vps,https://vpsfolio.com/self-host-whoogle-search-docker/,compose/self-host-whoogle-search-docker.yml
 wikijs-docker-compose-postgresql,Wiki.js,https://github.com/requarks/wiki,Productivity,128.4,2,92.0,1gb-vps,https://vpsfolio.com/wikijs-docker-compose-postgresql/,compose/wikijs-docker-compose-postgresql.yml
 hyscribe-docker-self-hosting,HyScribe,https://github.com/hyscaler/HyScribe,Other,130.0,2,62.3,1gb-vps,https://vpsfolio.com/hyscribe-docker-self-hosting/,compose/hyscribe-docker-self-hosting.yml
+baikal-docker-compose-self-hosting,Baikal,https://github.com/sabre-io/Baikal,Productivity,132.2,2,64.9,1gb-vps,https://vpsfolio.com/baikal-docker-compose-self-hosting/,compose/baikal-docker-compose-self-hosting.yml
 searxng-docker-self-hosting,SearXNG,https://github.com/searxng/searxng,Other,138.6,2,52.2,1gb-vps,https://vpsfolio.com/searxng-docker-self-hosting/,compose/searxng-docker-self-hosting.yml
 self-host-actual-budget-docker,Actual Budget,https://github.com/actualbudget/actual,Finance,148.4,1,60.3,1gb-vps,https://vpsfolio.com/self-host-actual-budget-docker/,compose/self-host-actual-budget-docker.yml
 calibre-web-docker-self-hosting,Calibre-Web,https://github.com/janeczku/calibre-web,Media,148.9,1,87.3,1gb-vps,https://vpsfolio.com/calibre-web-docker-self-hosting/,compose/calibre-web-docker-self-hosting.yml
