@@ -1,0 +1,149 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CADDY_HTTP_PORT:-18080}:80"
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - firefly
+      - vikunja
+      - trilium
+
+  firefly:
+    image: fireflyiii/core:latest
+    restart: unless-stopped
+    environment:
+      APP_KEY: ${FIREFLY_APP_KEY}
+      APP_URL: ${FIREFLY_APP_URL:-http://finance.local}
+      TRUSTED_PROXIES: "**"
+      DB_CONNECTION: mysql
+      DB_HOST: firefly-db
+      DB_PORT: "3306"
+      DB_DATABASE: firefly
+      DB_USERNAME: firefly
+      DB_PASSWORD: ${FIREFLY_DB_PASSWORD}
+      REDIS_HOST: firefly-redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${FIREFLY_REDIS_PASSWORD}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - firefly_upload:/var/www/html/storage/upload
+    depends_on:
+      firefly-db:
+        condition: service_healthy
+      firefly-redis:
+        condition: service_started
+
+  firefly-db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "no"
+      MYSQL_ROOT_PASSWORD: ${FIREFLY_MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: firefly
+      MYSQL_USER: firefly
+      MYSQL_PASSWORD: ${FIREFLY_DB_PASSWORD}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - firefly_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  firefly-redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${FIREFLY_REDIS_PASSWORD}", "--appendonly", "yes"]
+    volumes:
+      - firefly_redis:/data
+
+  vikunja_init:
+    image: busybox:1.36
+    restart: "no"
+    command: ["sh", "-c", "chown -R 1000:1000 /app/vikunja/files /db"]
+    volumes:
+      - vikunja_files:/app/vikunja/files
+      - vikunja_db:/db
+
+  vikunja:
+    image: vikunja/vikunja:latest
+    restart: unless-stopped
+    depends_on:
+      vikunja_init:
+        condition: service_completed_successfully
+      vikunja-db:
+        condition: service_healthy
+    environment:
+      TZ: ${TZ:-UTC}
+      VIKUNJA_SERVICE_PUBLICURL: ${VIKUNJA_PUBLIC_URL:-http://tasks.local}
+      VIKUNJA_DATABASE_TYPE: postgres
+      VIKUNJA_DATABASE_HOST: vikunja-db
+      VIKUNJA_DATABASE_DATABASE: ${VIKUNJA_DB_NAME:-vikunja}
+      VIKUNJA_DATABASE_USER: ${VIKUNJA_DB_USER:-vikunja}
+      VIKUNJA_DATABASE_PASSWORD: ${VIKUNJA_DB_PASSWORD}
+      VIKUNJA_SERVICE_SECRET: ${VIKUNJA_SERVICE_SECRET}
+    volumes:
+      - vikunja_files:/app/vikunja/files
+      - vikunja_db:/db
+
+  vikunja-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      POSTGRES_DB: ${VIKUNJA_DB_NAME:-vikunja}
+      POSTGRES_USER: ${VIKUNJA_DB_USER:-vikunja}
+      POSTGRES_PASSWORD: ${VIKUNJA_DB_PASSWORD}
+    volumes:
+      - vikunja_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-vikunja} -d $${POSTGRES_DB:-vikunja}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  trilium:
+    image: triliumnext/trilium:${TRILIUM_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - trilium_data:/home/node/trilium-data
+
+volumes:
+  caddy_data:
+  caddy_config:
+  firefly_upload:
+  firefly_db:
+  firefly_redis:
+  vikunja_files:
+  vikunja_db:
+  vikunja_pgdata:
+  trilium_data:
+
+configs:
+  caddyfile:
+    content: |
+      {
+        auto_https off
+      }
+
+      http://finance.local {
+        reverse_proxy firefly:8080
+      }
+
+      http://tasks.local {
+        reverse_proxy vikunja:3456
+      }
+
+      http://notes.local {
+        reverse_proxy trilium:8080
+      }

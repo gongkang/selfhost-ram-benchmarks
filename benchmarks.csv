@@ -14,6 +14,7 @@ self-host-sftpgo-docker,Sftpgo,https://github.com/drakkan/sftpgo,DevTools,28.9,1
 radicale-docker-compose-self-hosting,Radicale,https://github.com/Kozea/Radicale,Productivity,28.9,1,37.8,1gb-vps,https://vpsfolio.com/radicale-docker-compose-self-hosting/,compose/radicale-docker-compose-self-hosting.yml
 filebrowser-docker-self-host,Filebrowser,https://github.com/filebrowser/filebrowser,Productivity,30.6,2,61.3,1gb-vps,https://vpsfolio.com/filebrowser-docker-self-host/,compose/filebrowser-docker-self-host.yml
 self-host-miniflux-docker,Miniflux,https://github.com/miniflux/v2,Productivity,43.8,2,76.4,1gb-vps,https://vpsfolio.com/self-host-miniflux-docker/,compose/self-host-miniflux-docker.yml
+flatnotes-docker-compose-self-hosting,Flatnotes,https://github.com/dullage/flatnotes,Productivity,48.0,1,119.1,1gb-vps,https://vpsfolio.com/flatnotes-docker-compose-self-hosting/,compose/flatnotes-docker-compose-self-hosting.yml
 self-host-freshrss-docker-compose,FreshRSS,https://github.com/FreshRSS/FreshRSS,Productivity,53.5,2,59.5,1gb-vps,https://vpsfolio.com/self-host-freshrss-docker-compose/,compose/self-host-freshrss-docker-compose.yml
 self-host-gogs-docker,Gogs,https://github.com/gogs/gogs,DevTools,64.7,2,212.0,1gb-vps,https://vpsfolio.com/self-host-gogs-docker/,compose/self-host-gogs-docker.yml
 triliumnext-trilium-docker-compose,TriliumNext,https://github.com/TriliumNext/Trilium,Productivity,64.8,1,57.2,1gb-vps,https://vpsfolio.com/triliumnext-trilium-docker-compose/,compose/triliumnext-trilium-docker-compose.yml

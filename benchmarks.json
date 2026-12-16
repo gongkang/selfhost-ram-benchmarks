@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-15T02:31:05+00:00",
+  "generated_at": "2026-12-16T02:31:13+00:00",
   "repository_url": "https://github.com/gongkang/selfhost-ram-benchmarks",
   "site_url": "https://vpsfolio.com",
   "methodology_url": "https://vpsfolio.com/method/",
   "summary": {
-    "total_apps": 53,
-    "total_stacks": 10,
+    "total_apps": 54,
+    "total_stacks": 11,
     "total_comparisons": 16,
-    "median_ram_mb": 130.0,
+    "median_ram_mb": 129.2,
     "lightest": {
       "app_name": "Silverbullet",
       "slug": "silverbullet-docker-compose-self-hosting",
@@ -18,7 +18,7 @@
       "slug": "self-host-karakeep-docker",
       "verified_ram_mb": 1001.4
     },
-    "fits_1gb_count": 42,
+    "fits_1gb_count": 43,
     "fits_2gb_count": 9,
     "fits_4gb_count": 2,
     "top_same_category_gaps": [
@@ -564,6 +564,30 @@
       "guide_url": "https://vpsfolio.com/self-host-miniflux-docker/",
       "compose_file": "compose/self-host-miniflux-docker.yml",
       "verified_date": "2026-11-20"
+    },
+    {
+      "slug": "flatnotes-docker-compose-self-hosting",
+      "app_name": "Flatnotes",
+      "repo_url": "https://github.com/dullage/flatnotes",
+      "category": "Productivity",
+      "verified_ram_mb": 48.0,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "flatnotes",
+          "image": "dullage/flatnotes:latest",
+          "ram_mb": 48.0
+        }
+      ],
+      "startup_s": 119.1,
+      "ports": [
+        8080
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/flatnotes-docker-compose-self-hosting/",
+      "compose_file": "compose/flatnotes-docker-compose-self-hosting.yml",
+      "verified_date": "2026-12-15"
     },
     {
       "slug": "self-host-freshrss-docker-compose",
@@ -1755,6 +1779,17 @@
       "vps_tier": "2gb-vps",
       "guide_url": "https://vpsfolio.com/stacks/shared-postgres-container-vs-separate-databases-docker/",
       "compose_file": "compose/shared-postgres-container-vs-separate-databases-docker.yml"
+    },
+    {
+      "slug": "2gb-vps-finance-tasks-notes-stack-firefly-vikunja-trilium",
+      "title": "2 GB VPS Finance, Tasks & Notes Stack",
+      "kind": "stack",
+      "verified_ram_mb": 407.6,
+      "containers": 8,
+      "startup_s": 119.2,
+      "vps_tier": "2gb-vps",
+      "guide_url": "https://vpsfolio.com/stacks/2gb-vps-finance-tasks-notes-stack-firefly-vikunja-trilium/",
+      "compose_file": "compose/2gb-vps-finance-tasks-notes-stack-firefly-vikunja-trilium.yml"
     },
     {
       "slug": "1gb-vps-indie-dev-stack-caddy-gitea-uptime-kuma-miniflux",
