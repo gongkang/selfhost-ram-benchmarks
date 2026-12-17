@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-16T02:31:13+00:00",
+  "generated_at": "2026-12-17T02:31:15+00:00",
   "repository_url": "https://github.com/gongkang/selfhost-ram-benchmarks",
   "site_url": "https://vpsfolio.com",
   "methodology_url": "https://vpsfolio.com/method/",
   "summary": {
-    "total_apps": 54,
+    "total_apps": 55,
     "total_stacks": 11,
-    "total_comparisons": 16,
-    "median_ram_mb": 129.2,
+    "total_comparisons": 17,
+    "median_ram_mb": 130.0,
     "lightest": {
       "app_name": "Silverbullet",
       "slug": "silverbullet-docker-compose-self-hosting",
@@ -18,7 +18,7 @@
       "slug": "self-host-karakeep-docker",
       "verified_ram_mb": 1001.4
     },
-    "fits_1gb_count": 43,
+    "fits_1gb_count": 44,
     "fits_2gb_count": 9,
     "fits_4gb_count": 2,
     "top_same_category_gaps": [
@@ -1352,6 +1352,30 @@
       "verified_date": "2026-11-22"
     },
     {
+      "slug": "grist-docker-compose-self-hosting",
+      "app_name": "Grist Core",
+      "repo_url": "https://github.com/gristlabs/grist-core",
+      "category": "Productivity",
+      "verified_ram_mb": 304.2,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "grist",
+          "image": "gristlabs/grist:latest",
+          "ram_mb": 304.2
+        }
+      ],
+      "startup_s": 101.9,
+      "ports": [
+        8484
+      ],
+      "http_status": 302,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/grist-docker-compose-self-hosting/",
+      "compose_file": "compose/grist-docker-compose-self-hosting.yml",
+      "verified_date": "2026-12-16"
+    },
+    {
       "slug": "self-host-kavita-docker-reading-server",
       "app_name": "Kavita",
       "repo_url": "https://github.com/Kareadita/Kavita",
@@ -1956,6 +1980,15 @@
       "guide_url": "https://vpsfolio.com/compare/karakeep-vs-linkwarden/",
       "source_slugs": [
         "self-host-karakeep-docker",
+        "self-host-linkwarden-docker-compose"
+      ]
+    },
+    {
+      "slug": "linkding-vs-linkwarden",
+      "title": "Linkding vs Linkwarden: Measured RAM (149 vs 550 MB)",
+      "guide_url": "https://vpsfolio.com/compare/linkding-vs-linkwarden/",
+      "source_slugs": [
+        "self-host-linkding-docker-bookmarks",
         "self-host-linkwarden-docker-compose"
       ]
     }

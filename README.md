@@ -6,14 +6,14 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 - **VPS RAM sizing calculator:** [https://vpsfolio.com/calculator/](https://vpsfolio.com/calculator/)
 - **Verification methodology:** [https://vpsfolio.com/method/](https://vpsfolio.com/method/)
 - **Machine-readable datasets:** [`benchmarks.json`](benchmarks.json) · [`benchmarks.csv`](benchmarks.csv)
-- **Snapshot generated:** `2026-12-16T02:31:13+00:00`
+- **Snapshot generated:** `2026-12-17T02:31:15+00:00`
 
 ## Key Findings
 
-- **Coverage:** **54** verified single-app Compose stacks, **11** verified multi-app & infrastructure stacks, and **16** head-to-head comparisons.
-- **Median idle RAM (single-app):** **129.2 MB**
+- **Coverage:** **55** verified single-app Compose stacks, **11** verified multi-app & infrastructure stacks, and **17** head-to-head comparisons.
+- **Median idle RAM (single-app):** **130.0 MB**
 - **Range:** **Silverbullet** (2.2 MB) to **Karakeep** (1001.4 MB).
-- **1 GB VPS fit (`<= 350 MB` idle):** **43/54 (79.6%)** fit comfortably on a 1 GB VPS; **9** need a 2 GB VPS (`351–900 MB`); **2** need 4 GB+ (`> 900 MB`).
+- **1 GB VPS fit (`<= 350 MB` idle):** **44/55 (80.0%)** fit comfortably on a 1 GB VPS; **9** need a 2 GB VPS (`351–900 MB`); **2** need 4 GB+ (`> 900 MB`).
 
 ### Biggest Same-Category Idle RAM Gaps
 
@@ -73,6 +73,7 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 | Directus | DevTools | 262.3 MB | 3 | 93.8s | 1 GB VPS | [compose.yml](compose/self-host-directus-docker-compose.yml) | [Guide](https://vpsfolio.com/self-host-directus-docker-compose/) |
 | AFFiNE | Productivity | 271.7 MB | 4 | 87.5s | 1 GB VPS | [compose.yml](compose/self-host-affine-docker.yml) | [Guide](https://vpsfolio.com/self-host-affine-docker/) |
 | Mealie | Productivity | 284.6 MB | 2 | 126.6s | 1 GB VPS | [compose.yml](compose/mealie-docker-self-hosted-recipe-manager.yml) | [Guide](https://vpsfolio.com/mealie-docker-self-hosted-recipe-manager/) |
+| Grist Core | Productivity | 304.2 MB | 1 | 101.9s | 1 GB VPS | [compose.yml](compose/grist-docker-compose-self-hosting.yml) | [Guide](https://vpsfolio.com/grist-docker-compose-self-hosting/) |
 | Kavita | Media | 361.2 MB | 1 | 70.4s | 2 GB VPS | [compose.yml](compose/self-host-kavita-docker-reading-server.yml) | [Guide](https://vpsfolio.com/self-host-kavita-docker-reading-server/) |
 | Docmost | Productivity | 372.7 MB | 3 | 63.7s | 2 GB VPS | [compose.yml](compose/self-host-docmost-docker-compose.yml) | [Guide](https://vpsfolio.com/self-host-docmost-docker-compose/) |
 | Linkwarden | Productivity | 550.0 MB | 3 | 189.9s | 2 GB VPS | [compose.yml](compose/self-host-linkwarden-docker-compose.yml) | [Guide](https://vpsfolio.com/self-host-linkwarden-docker-compose/) |
@@ -119,6 +120,7 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 - [Uptime Kuma vs Beszel: Measured RAM (206.5 vs 16.3 MB)](https://vpsfolio.com/compare/uptime-kuma-vs-beszel/)
 - [Vikunja vs Planka: Measured RAM (76.5 vs 163.7 MB)](https://vpsfolio.com/compare/vikunja-vs-planka/)
 - [Karakeep vs Linkwarden: Measured RAM (1001.4 vs 550.0 MB)](https://vpsfolio.com/compare/karakeep-vs-linkwarden/)
+- [Linkding vs Linkwarden: Measured RAM (149 vs 550 MB)](https://vpsfolio.com/compare/linkding-vs-linkwarden/)
 
 ## Quickstart: Reproduce Locally
 
