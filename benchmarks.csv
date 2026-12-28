@@ -1,13 +1,16 @@
 slug,app_name,repo_url,category,idle_ram_mb,containers,startup_s,vps_tier,guide_url,compose_file
 silverbullet-docker-compose-self-hosting,Silverbullet,https://github.com/silverbulletmd/silverbullet,Productivity,2.2,1,75.2,1gb-vps,https://vpsfolio.com/silverbullet-docker-compose-self-hosting/,compose/silverbullet-docker-compose-self-hosting.yml
+arman-vpn-client-docker,Arman Vpn Client,https://github.com/armanlife/arman-vpn-client,Other,7.0,1,163.8,1gb-vps,https://vpsfolio.com/arman-vpn-client-docker/,compose/arman-vpn-client-docker.yml
 vaultwarden-docker-compose-self-hosting,Vaultwarden,https://github.com/dani-garcia/vaultwarden,Productivity,7.1,1,99.3,1gb-vps,https://vpsfolio.com/vaultwarden-docker-compose-self-hosting/,compose/vaultwarden-docker-compose-self-hosting.yml
 self-host-it-tools-docker,IT-Tools,https://github.com/CorentinTh/it-tools,DevTools,8.2,1,46.6,1gb-vps,https://vpsfolio.com/self-host-it-tools-docker/,compose/self-host-it-tools-docker.yml
 gotify-docker-self-hosting,Gotify,https://github.com/gotify/server,Communication,9.9,1,52.2,1gb-vps,https://vpsfolio.com/gotify-docker-self-hosting/,compose/gotify-docker-self-hosting.yml
 self-host-adguard-home-docker,AdGuard Home,https://github.com/AdguardTeam/AdGuardHome,DevTools,10.6,1,191.8,1gb-vps,https://vpsfolio.com/self-host-adguard-home-docker/,compose/self-host-adguard-home-docker.yml
 self-host-gatus-docker-health-dashboard,Gatus,https://github.com/TwiN/gatus,DevTools,11.4,1,40.7,1gb-vps,https://vpsfolio.com/self-host-gatus-docker-health-dashboard/,compose/self-host-gatus-docker-health-dashboard.yml
 self-host-beszel-docker-monitoring,Beszel,https://github.com/henrygd/beszel,DevTools,16.3,1,45.4,1gb-vps,https://vpsfolio.com/self-host-beszel-docker-monitoring/,compose/self-host-beszel-docker-monitoring.yml
+self-host-wallos-docker,Wallos,https://github.com/ellite/Wallos,Finance,16.5,1,55.0,1gb-vps,https://vpsfolio.com/self-host-wallos-docker/,compose/self-host-wallos-docker.yml
 self-host-memos-docker-compose,Memos,https://github.com/usememos/memos,Productivity,18.5,1,41.5,1gb-vps,https://vpsfolio.com/self-host-memos-docker-compose/,compose/self-host-memos-docker-compose.yml
 self-host-ntfy-docker-push-notifications,ntfy,https://github.com/binwiederhier/ntfy,Communication,18.8,1,44.8,1gb-vps,https://vpsfolio.com/self-host-ntfy-docker-push-notifications/,compose/self-host-ntfy-docker-push-notifications.yml
+privatebin-docker-compose-self-hosting,PrivateBin,https://github.com/PrivateBin/PrivateBin,Productivity,19.9,1,54.3,1gb-vps,https://vpsfolio.com/privatebin-docker-compose-self-hosting/,compose/privatebin-docker-compose-self-hosting.yml
 glance-dashboard-docker-self-hosting,Glance,https://github.com/glanceapp/glance,Productivity,21.6,1,37.6,1gb-vps,https://vpsfolio.com/glance-dashboard-docker-self-hosting/,compose/glance-dashboard-docker-self-hosting.yml
 navidrome-docker-self-hosting,Navidrome,https://github.com/navidrome/navidrome,Media,26.1,1,55.8,1gb-vps,https://vpsfolio.com/navidrome-docker-self-hosting/,compose/navidrome-docker-self-hosting.yml
 self-host-sftpgo-docker,Sftpgo,https://github.com/drakkan/sftpgo,DevTools,28.9,1,647.7,1gb-vps,https://vpsfolio.com/self-host-sftpgo-docker/,compose/self-host-sftpgo-docker.yml
@@ -28,6 +31,7 @@ self-host-whoogle-search-docker,Whoogle,https://github.com/benbusby/whoogle-sear
 wikijs-docker-compose-postgresql,Wiki.js,https://github.com/requarks/wiki,Productivity,128.4,2,92.0,1gb-vps,https://vpsfolio.com/wikijs-docker-compose-postgresql/,compose/wikijs-docker-compose-postgresql.yml
 hyscribe-docker-self-hosting,HyScribe,https://github.com/hyscaler/HyScribe,Other,130.0,2,62.3,1gb-vps,https://vpsfolio.com/hyscribe-docker-self-hosting/,compose/hyscribe-docker-self-hosting.yml
 baikal-docker-compose-self-hosting,Baikal,https://github.com/sabre-io/Baikal,Productivity,132.2,2,64.9,1gb-vps,https://vpsfolio.com/baikal-docker-compose-self-hosting/,compose/baikal-docker-compose-self-hosting.yml
+pi-web-docker-self-hosting,Pi Web,https://github.com/agegr/pi-web,AI,136.6,1,78.8,1gb-vps,https://vpsfolio.com/pi-web-docker-self-hosting/,compose/pi-web-docker-self-hosting.yml
 searxng-docker-self-hosting,SearXNG,https://github.com/searxng/searxng,Other,138.6,2,52.2,1gb-vps,https://vpsfolio.com/searxng-docker-self-hosting/,compose/searxng-docker-self-hosting.yml
 self-host-actual-budget-docker,Actual Budget,https://github.com/actualbudget/actual,Finance,148.4,1,60.3,1gb-vps,https://vpsfolio.com/self-host-actual-budget-docker/,compose/self-host-actual-budget-docker.yml
 calibre-web-docker-self-hosting,Calibre-Web,https://github.com/janeczku/calibre-web,Media,148.9,1,87.3,1gb-vps,https://vpsfolio.com/calibre-web-docker-self-hosting/,compose/calibre-web-docker-self-hosting.yml

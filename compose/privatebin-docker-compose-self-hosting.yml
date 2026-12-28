@@ -1,0 +1,17 @@
+services:
+  privatebin:
+    image: privatebin/nginx-fpm-alpine:latest
+    container_name: privatebin
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - privatebin_data:/var/www/html/data
+      # Uncomment to use custom config:
+      # - ./conf.php:/var/www/html/cfg/conf.php:ro
+    environment:
+      - TZ=${TZ:-UTC}
+      # - CONFIG_PATH=/var/www/html/cfg
+
+volumes:
+  privatebin_data:

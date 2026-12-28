@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-17T02:31:15+00:00",
+  "generated_at": "2026-12-28T15:02:37+00:00",
   "repository_url": "https://github.com/gongkang/selfhost-ram-benchmarks",
   "site_url": "https://vpsfolio.com",
   "methodology_url": "https://vpsfolio.com/method/",
   "summary": {
-    "total_apps": 55,
+    "total_apps": 59,
     "total_stacks": 11,
-    "total_comparisons": 17,
-    "median_ram_mb": 130.0,
+    "total_comparisons": 23,
+    "median_ram_mb": 128.4,
     "lightest": {
       "app_name": "Silverbullet",
       "slug": "silverbullet-docker-compose-self-hosting",
@@ -18,7 +18,7 @@
       "slug": "self-host-karakeep-docker",
       "verified_ram_mb": 1001.4
     },
-    "fits_1gb_count": 44,
+    "fits_1gb_count": 48,
     "fits_2gb_count": 9,
     "fits_4gb_count": 2,
     "top_same_category_gaps": [
@@ -34,6 +34,17 @@
         "ratio": 455.2
       },
       {
+        "category": "Finance",
+        "lightest_app": "Wallos",
+        "lightest_slug": "self-host-wallos-docker",
+        "lightest_ram_mb": 16.5,
+        "heaviest_app": "Sure",
+        "heaviest_slug": "self-host-sure-docker-vps",
+        "heaviest_ram_mb": 798.3,
+        "delta_mb": 781.8,
+        "ratio": 48.4
+      },
+      {
         "category": "DevTools",
         "lightest_app": "IT-Tools",
         "lightest_slug": "self-host-it-tools-docker",
@@ -43,6 +54,17 @@
         "heaviest_ram_mb": 262.3,
         "delta_mb": 254.1,
         "ratio": 32.0
+      },
+      {
+        "category": "Other",
+        "lightest_app": "Arman Vpn Client",
+        "lightest_slug": "arman-vpn-client-docker",
+        "lightest_ram_mb": 7.0,
+        "heaviest_app": "SearXNG",
+        "heaviest_slug": "searxng-docker-self-hosting",
+        "heaviest_ram_mb": 138.6,
+        "delta_mb": 131.6,
+        "ratio": 19.8
       },
       {
         "category": "Media",
@@ -65,28 +87,6 @@
         "heaviest_ram_mb": 94.8,
         "delta_mb": 84.9,
         "ratio": 9.6
-      },
-      {
-        "category": "Finance",
-        "lightest_app": "Actual Budget",
-        "lightest_slug": "self-host-actual-budget-docker",
-        "lightest_ram_mb": 148.4,
-        "heaviest_app": "Sure",
-        "heaviest_slug": "self-host-sure-docker-vps",
-        "heaviest_ram_mb": 798.3,
-        "delta_mb": 649.9,
-        "ratio": 5.4
-      },
-      {
-        "category": "Other",
-        "lightest_app": "Whoogle",
-        "lightest_slug": "self-host-whoogle-search-docker",
-        "lightest_ram_mb": 127.1,
-        "heaviest_app": "SearXNG",
-        "heaviest_slug": "searxng-docker-self-hosting",
-        "heaviest_ram_mb": 138.6,
-        "delta_mb": 11.5,
-        "ratio": 1.1
       }
     ]
   },
@@ -114,6 +114,31 @@
       "guide_url": "https://vpsfolio.com/silverbullet-docker-compose-self-hosting/",
       "compose_file": "compose/silverbullet-docker-compose-self-hosting.yml",
       "verified_date": "2026-12-06"
+    },
+    {
+      "slug": "arman-vpn-client-docker",
+      "app_name": "Arman Vpn Client",
+      "repo_url": "https://github.com/armanlife/arman-vpn-client",
+      "category": "Other",
+      "verified_ram_mb": 7.0,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "arman-vpn",
+          "image": "ghcr.io/armanlife/arman-vpn-client:latest",
+          "ram_mb": 7.0
+        }
+      ],
+      "startup_s": 163.8,
+      "ports": [
+        10810,
+        10820
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/arman-vpn-client-docker/",
+      "compose_file": "compose/arman-vpn-client-docker.yml",
+      "verified_date": "2026-12-26"
     },
     {
       "slug": "vaultwarden-docker-compose-self-hosting",
@@ -261,6 +286,30 @@
       "verified_date": "2026-12-01"
     },
     {
+      "slug": "self-host-wallos-docker",
+      "app_name": "Wallos",
+      "repo_url": "https://github.com/ellite/Wallos",
+      "category": "Finance",
+      "verified_ram_mb": 16.5,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "wallos",
+          "image": "bellamy/wallos:latest",
+          "ram_mb": 16.5
+        }
+      ],
+      "startup_s": 55.0,
+      "ports": [
+        8282
+      ],
+      "http_status": 302,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/self-host-wallos-docker/",
+      "compose_file": "compose/self-host-wallos-docker.yml",
+      "verified_date": "2026-12-23"
+    },
+    {
       "slug": "self-host-memos-docker-compose",
       "app_name": "Memos",
       "repo_url": "https://github.com/usememos/memos",
@@ -307,6 +356,30 @@
       "guide_url": "https://vpsfolio.com/self-host-ntfy-docker-push-notifications/",
       "compose_file": "compose/self-host-ntfy-docker-push-notifications.yml",
       "verified_date": "2026-12-04"
+    },
+    {
+      "slug": "privatebin-docker-compose-self-hosting",
+      "app_name": "PrivateBin",
+      "repo_url": "https://github.com/PrivateBin/PrivateBin",
+      "category": "Productivity",
+      "verified_ram_mb": 19.9,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "privatebin",
+          "image": "privatebin/nginx-fpm-alpine:latest",
+          "ram_mb": 19.9
+        }
+      ],
+      "startup_s": 54.3,
+      "ports": [
+        8080
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/privatebin-docker-compose-self-hosting/",
+      "compose_file": "compose/privatebin-docker-compose-self-hosting.yml",
+      "verified_date": "2026-12-22"
     },
     {
       "slug": "glance-dashboard-docker-self-hosting",
@@ -951,6 +1024,30 @@
       "guide_url": "https://vpsfolio.com/baikal-docker-compose-self-hosting/",
       "compose_file": "compose/baikal-docker-compose-self-hosting.yml",
       "verified_date": "2026-12-14"
+    },
+    {
+      "slug": "pi-web-docker-self-hosting",
+      "app_name": "Pi Web",
+      "repo_url": "https://github.com/agegr/pi-web",
+      "category": "AI",
+      "verified_ram_mb": 136.6,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "pi-web",
+          "image": "ghcr.io/agegr/pi-web:latest",
+          "ram_mb": 136.6
+        }
+      ],
+      "startup_s": 78.8,
+      "ports": [
+        30141
+      ],
+      "http_status": 307,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/pi-web-docker-self-hosting/",
+      "compose_file": "compose/pi-web-docker-self-hosting.yml",
+      "verified_date": "2026-12-27"
     },
     {
       "slug": "searxng-docker-self-hosting",
@@ -1990,6 +2087,60 @@
       "source_slugs": [
         "self-host-linkding-docker-bookmarks",
         "self-host-linkwarden-docker-compose"
+      ]
+    },
+    {
+      "slug": "linkding-vs-karakeep",
+      "title": "Linkding vs Karakeep: Measured RAM (149.4 vs 1001.4 MB)",
+      "guide_url": "https://vpsfolio.com/compare/linkding-vs-karakeep/",
+      "source_slugs": [
+        "self-host-linkding-docker-bookmarks",
+        "self-host-karakeep-docker"
+      ]
+    },
+    {
+      "slug": "karakeep-vs-wallabag",
+      "title": "Karakeep vs Wallabag: Measured RAM (1001.4 vs 95.5 MB)",
+      "guide_url": "https://vpsfolio.com/compare/karakeep-vs-wallabag/",
+      "source_slugs": [
+        "self-host-karakeep-docker",
+        "wallabag-docker-self-hosting"
+      ]
+    },
+    {
+      "slug": "memos-vs-triliumnext",
+      "title": "Memos vs TriliumNext: Measured RAM (18.5 vs 64.8 MB)",
+      "guide_url": "https://vpsfolio.com/compare/memos-vs-triliumnext/",
+      "source_slugs": [
+        "self-host-memos-docker-compose",
+        "triliumnext-trilium-docker-compose"
+      ]
+    },
+    {
+      "slug": "affine-vs-wikijs",
+      "title": "AFFiNE vs Wiki.js: Measured RAM (271.7 vs 128.4 MB)",
+      "guide_url": "https://vpsfolio.com/compare/affine-vs-wikijs/",
+      "source_slugs": [
+        "self-host-affine-docker",
+        "wikijs-docker-compose-postgresql"
+      ]
+    },
+    {
+      "slug": "paperless-ngx-vs-stirling-pdf",
+      "title": "Paperless-ngx vs Stirling-PDF: Measured RAM (654.2 vs 989.5 MB)",
+      "guide_url": "https://vpsfolio.com/compare/paperless-ngx-vs-stirling-pdf/",
+      "source_slugs": [
+        "self-host-paperless-ngx-docker",
+        "stirling-pdf-docker-self-hosting"
+      ]
+    },
+    {
+      "slug": "navidrome-vs-audiobookshelf",
+      "title": "Navidrome vs Audiobookshelf: Measured RAM (26.1 vs 75.3 MB)",
+      "guide_url": "https://vpsfolio.com/compare/navidrome-vs-audiobookshelf/",
+      "source_slugs": [
+        "navidrome-docker-self-hosting",
+        "self-host-audiobookshelf-docker"
       ]
     }
   ]

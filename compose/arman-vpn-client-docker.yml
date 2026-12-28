@@ -1,0 +1,15 @@
+services:
+  arman-vpn:
+    image: ghcr.io/armanlife/arman-vpn-client:latest
+    container_name: arman-vpn
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:10820:10820"
+      - "127.0.0.1:10810:10810"
+      - "127.0.0.1:10810:10810/udp"
+    volumes:
+      - arman-vpn:/var/lib/arman-vpn
+    environment:
+      - TZ=${TZ:-UTC}
+volumes:
+  arman-vpn:
