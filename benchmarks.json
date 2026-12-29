@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-28T15:02:37+00:00",
+  "generated_at": "2026-12-29T02:30:58+00:00",
   "repository_url": "https://github.com/gongkang/selfhost-ram-benchmarks",
   "site_url": "https://vpsfolio.com",
   "methodology_url": "https://vpsfolio.com/method/",
   "summary": {
-    "total_apps": 59,
+    "total_apps": 60,
     "total_stacks": 11,
     "total_comparisons": 23,
-    "median_ram_mb": 128.4,
+    "median_ram_mb": 127.8,
     "lightest": {
       "app_name": "Silverbullet",
       "slug": "silverbullet-docker-compose-self-hosting",
@@ -18,7 +18,7 @@
       "slug": "self-host-karakeep-docker",
       "verified_ram_mb": 1001.4
     },
-    "fits_1gb_count": 48,
+    "fits_1gb_count": 49,
     "fits_2gb_count": 9,
     "fits_4gb_count": 2,
     "top_same_category_gaps": [
@@ -608,6 +608,30 @@
       "guide_url": "https://vpsfolio.com/filebrowser-docker-self-host/",
       "compose_file": "compose/filebrowser-docker-self-host.yml",
       "verified_date": "2026-11-24"
+    },
+    {
+      "slug": "pairdrop-docker-self-hosting",
+      "app_name": "PairDrop",
+      "repo_url": "https://github.com/schlagmichdoch/PairDrop",
+      "category": "Communication",
+      "verified_ram_mb": 39.8,
+      "containers": 1,
+      "container_breakdown": [
+        {
+          "service": "pairdrop",
+          "image": "lscr.io/linuxserver/pairdrop:latest",
+          "ram_mb": 39.8
+        }
+      ],
+      "startup_s": 47.3,
+      "ports": [
+        3000
+      ],
+      "http_status": 200,
+      "vps_tier": "1gb-vps",
+      "guide_url": "https://vpsfolio.com/pairdrop-docker-self-hosting/",
+      "compose_file": "compose/pairdrop-docker-self-hosting.yml",
+      "verified_date": "2026-12-28"
     },
     {
       "slug": "self-host-miniflux-docker",

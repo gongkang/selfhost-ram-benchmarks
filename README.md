@@ -6,14 +6,14 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 - **VPS RAM sizing calculator:** [https://vpsfolio.com/calculator/](https://vpsfolio.com/calculator/)
 - **Verification methodology:** [https://vpsfolio.com/method/](https://vpsfolio.com/method/)
 - **Machine-readable datasets:** [`benchmarks.json`](benchmarks.json) · [`benchmarks.csv`](benchmarks.csv)
-- **Snapshot generated:** `2026-12-28T15:02:37+00:00`
+- **Snapshot generated:** `2026-12-29T02:30:58+00:00`
 
 ## Key Findings
 
-- **Coverage:** **59** verified single-app Compose stacks, **11** verified multi-app & infrastructure stacks, and **23** head-to-head comparisons.
-- **Median idle RAM (single-app):** **128.4 MB**
+- **Coverage:** **60** verified single-app Compose stacks, **11** verified multi-app & infrastructure stacks, and **23** head-to-head comparisons.
+- **Median idle RAM (single-app):** **127.8 MB**
 - **Range:** **Silverbullet** (2.2 MB) to **Karakeep** (1001.4 MB).
-- **1 GB VPS fit (`<= 350 MB` idle):** **48/59 (81.4%)** fit comfortably on a 1 GB VPS; **9** need a 2 GB VPS (`351–900 MB`); **2** need 4 GB+ (`> 900 MB`).
+- **1 GB VPS fit (`<= 350 MB` idle):** **49/60 (81.7%)** fit comfortably on a 1 GB VPS; **9** need a 2 GB VPS (`351–900 MB`); **2** need 4 GB+ (`> 900 MB`).
 
 ### Biggest Same-Category Idle RAM Gaps
 
@@ -47,6 +47,7 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 | Sftpgo | DevTools | 28.9 MB | 1 | 647.7s | 1 GB VPS | [compose.yml](compose/self-host-sftpgo-docker.yml) | [Guide](https://vpsfolio.com/self-host-sftpgo-docker/) |
 | Radicale | Productivity | 28.9 MB | 1 | 37.8s | 1 GB VPS | [compose.yml](compose/radicale-docker-compose-self-hosting.yml) | [Guide](https://vpsfolio.com/radicale-docker-compose-self-hosting/) |
 | Filebrowser | Productivity | 30.6 MB | 2 | 61.3s | 1 GB VPS | [compose.yml](compose/filebrowser-docker-self-host.yml) | [Guide](https://vpsfolio.com/filebrowser-docker-self-host/) |
+| PairDrop | Communication | 39.8 MB | 1 | 47.3s | 1 GB VPS | [compose.yml](compose/pairdrop-docker-self-hosting.yml) | [Guide](https://vpsfolio.com/pairdrop-docker-self-hosting/) |
 | Miniflux | Productivity | 43.8 MB | 2 | 76.4s | 1 GB VPS | [compose.yml](compose/self-host-miniflux-docker.yml) | [Guide](https://vpsfolio.com/self-host-miniflux-docker/) |
 | Flatnotes | Productivity | 48.0 MB | 1 | 119.1s | 1 GB VPS | [compose.yml](compose/flatnotes-docker-compose-self-hosting.yml) | [Guide](https://vpsfolio.com/flatnotes-docker-compose-self-hosting/) |
 | FreshRSS | Productivity | 53.5 MB | 2 | 59.5s | 1 GB VPS | [compose.yml](compose/self-host-freshrss-docker-compose.yml) | [Guide](https://vpsfolio.com/self-host-freshrss-docker-compose/) |
