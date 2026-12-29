@@ -1,6 +1,5 @@
 slug,app_name,repo_url,category,idle_ram_mb,containers,startup_s,vps_tier,guide_url,compose_file
 silverbullet-docker-compose-self-hosting,Silverbullet,https://github.com/silverbulletmd/silverbullet,Productivity,2.2,1,75.2,1gb-vps,https://vpsfolio.com/silverbullet-docker-compose-self-hosting/,compose/silverbullet-docker-compose-self-hosting.yml
-arman-vpn-client-docker,Arman Vpn Client,https://github.com/armanlife/arman-vpn-client,Other,7.0,1,163.8,1gb-vps,https://vpsfolio.com/arman-vpn-client-docker/,compose/arman-vpn-client-docker.yml
 vaultwarden-docker-compose-self-hosting,Vaultwarden,https://github.com/dani-garcia/vaultwarden,Productivity,7.1,1,99.3,1gb-vps,https://vpsfolio.com/vaultwarden-docker-compose-self-hosting/,compose/vaultwarden-docker-compose-self-hosting.yml
 self-host-it-tools-docker,IT-Tools,https://github.com/CorentinTh/it-tools,DevTools,8.2,1,46.6,1gb-vps,https://vpsfolio.com/self-host-it-tools-docker/,compose/self-host-it-tools-docker.yml
 gotify-docker-self-hosting,Gotify,https://github.com/gotify/server,Communication,9.9,1,52.2,1gb-vps,https://vpsfolio.com/gotify-docker-self-hosting/,compose/gotify-docker-self-hosting.yml
@@ -50,10 +49,12 @@ mealie-docker-self-hosted-recipe-manager,Mealie,https://github.com/mealie-recipe
 grist-docker-compose-self-hosting,Grist Core,https://github.com/gristlabs/grist-core,Productivity,304.2,1,101.9,1gb-vps,https://vpsfolio.com/grist-docker-compose-self-hosting/,compose/grist-docker-compose-self-hosting.yml
 self-host-kavita-docker-reading-server,Kavita,https://github.com/Kareadita/Kavita,Media,361.2,1,70.4,2gb-vps,https://vpsfolio.com/self-host-kavita-docker-reading-server/,compose/self-host-kavita-docker-reading-server.yml
 self-host-docmost-docker-compose,Docmost,https://github.com/docmost/docmost,Productivity,372.7,3,63.7,2gb-vps,https://vpsfolio.com/self-host-docmost-docker-compose/,compose/self-host-docmost-docker-compose.yml
+self-host-healthchecks-docker,Healthchecks,https://github.com/healthchecks/healthchecks,DevTools,378.5,2,87.0,2gb-vps,https://vpsfolio.com/self-host-healthchecks-docker/,compose/self-host-healthchecks-docker.yml
 self-host-linkwarden-docker-compose,Linkwarden,https://github.com/linkwarden/linkwarden,Productivity,550.0,3,189.9,2gb-vps,https://vpsfolio.com/self-host-linkwarden-docker-compose/,compose/self-host-linkwarden-docker-compose.yml
 self-host-n8n-docker-vps,n8n,https://github.com/n8n-io/n8n,Productivity,638.3,1,37.9,2gb-vps,https://vpsfolio.com/self-host-n8n-docker-vps/,compose/self-host-n8n-docker-vps.yml
 self-host-paperless-ngx-docker,Paperless-ngx,https://github.com/paperless-ngx/paperless-ngx,Productivity,654.2,3,110.8,2gb-vps,https://vpsfolio.com/self-host-paperless-ngx-docker/,compose/self-host-paperless-ngx-docker.yml
 self-host-ghost-cms-docker-compose,Ghost,https://github.com/TryGhost/Ghost,Productivity,683.2,2,147.6,2gb-vps,https://vpsfolio.com/self-host-ghost-cms-docker-compose/,compose/self-host-ghost-cms-docker-compose.yml
+self-host-plausible-analytics-docker-compose,Plausible,https://github.com/plausible/community-edition,Analytics,780.5,3,72.3,2gb-vps,https://vpsfolio.com/self-host-plausible-analytics-docker-compose/,compose/self-host-plausible-analytics-docker-compose.yml
 self-host-sure-docker-vps,Sure,https://github.com/we-promise/sure,Finance,798.3,4,77.6,2gb-vps,https://vpsfolio.com/self-host-sure-docker-vps/,compose/self-host-sure-docker-vps.yml
 self-host-nocodb-docker-compose-postgres,NocoDB,https://github.com/nocodb/nocodb,Productivity,838.8,3,112.8,2gb-vps,https://vpsfolio.com/self-host-nocodb-docker-compose-postgres/,compose/self-host-nocodb-docker-compose-postgres.yml
 tandoor-recipes-docker-compose,Tandoor Recipes,https://github.com/TandoorRecipes/recipes,Productivity,885.6,2,104.9,2gb-vps,https://vpsfolio.com/tandoor-recipes-docker-compose/,compose/tandoor-recipes-docker-compose.yml

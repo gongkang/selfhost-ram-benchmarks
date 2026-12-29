@@ -18,6 +18,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import re
@@ -721,6 +722,10 @@ def synth_env_value(v: str) -> str:
         return "false"
     if u.endswith(("_ALLOWED", "_ENABLED", "_DEBUG", "ALLOW_SIGNUP")):
         return "true"
+    if u == "TOTP_VAULT_KEY" or u.endswith("_VAULT_KEY"):
+        return base64.b64encode(os.urandom(32)).decode("ascii")
+    if u == "SECRET_KEY_BASE" or u.endswith("_SECRET_KEY_BASE"):
+        return os.urandom(48).hex()
     return os.urandom(24).hex()
 
 

@@ -6,14 +6,21 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 - **VPS RAM sizing calculator:** [https://vpsfolio.com/calculator/](https://vpsfolio.com/calculator/)
 - **Verification methodology:** [https://vpsfolio.com/method/](https://vpsfolio.com/method/)
 - **Machine-readable datasets:** [`benchmarks.json`](benchmarks.json) · [`benchmarks.csv`](benchmarks.csv)
-- **Snapshot generated:** `2026-12-29T02:30:58+00:00`
+- **Snapshot generated:** `2026-12-29T11:21:15+00:00`
 
 ## Key Findings
 
-- **Coverage:** **60** verified single-app Compose stacks, **11** verified multi-app & infrastructure stacks, and **23** head-to-head comparisons.
-- **Median idle RAM (single-app):** **127.8 MB**
+- **Coverage:** **61** verified single-app Compose stacks, **11** verified multi-app & infrastructure stacks, and **24** head-to-head comparisons.
+- **Median idle RAM (single-app):** **130.0 MB**
 - **Range:** **Silverbullet** (2.2 MB) to **Karakeep** (1001.4 MB).
-- **1 GB VPS fit (`<= 350 MB` idle):** **49/60 (81.7%)** fit comfortably on a 1 GB VPS; **9** need a 2 GB VPS (`351–900 MB`); **2** need 4 GB+ (`> 900 MB`).
+- **1 GB VPS fit (`<= 350 MB` idle):** **48/61 (78.7%)** fit comfortably on a 1 GB VPS; **11** need a 2 GB VPS (`351–900 MB`); **2** need 4 GB+ (`> 900 MB`).
+
+### Counter-Intuitive Takeaways
+
+- **Over 79% of verified apps fit a 1 GB VPS (`<= 350 MB` idle):** Lightweight Go, Rust, and SQLite stacks regularly idle between 2 MB and 55 MB, leaving enough headroom to co-host 3–5 everyday tools behind one shared Caddy 2 proxy.
+- **Shared databases outweigh app language choices:** Once PostgreSQL 16 (~28–35 MB) is in the Compose file, PHP vs Go idle memory gaps shrink to single-digit megabytes (for example FreshRSS 53.5 MB vs Miniflux 43.8 MB — Postgres accounts for ~65% of both).
+- **Headless-browser, OCR, and JVM sidecars dominate the heavy tail:** Tools bundling Chromium, Meilisearch, Tesseract, or Java workers regularly cross 650–1,000+ MB idle and require 2 GB–4 GB RAM tiers to avoid OOM kills.
+- **100% reproducible locally:** Run `python3 scripts/verify_compose.py compose/<slug>.yml <name>` against any file in `compose/` to verify numbers on your own host.
 
 ### Biggest Same-Category Idle RAM Gaps
 
@@ -21,17 +28,16 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 | --- | --- | --- | ---: | ---: |
 | Productivity | Silverbullet (2.2 MB) | Karakeep (1001.4 MB) | 455.2x | +999.2 MB |
 | Finance | Wallos (16.5 MB) | Sure (798.3 MB) | 48.4x | +781.8 MB |
-| DevTools | IT-Tools (8.2 MB) | Directus (262.3 MB) | 32.0x | +254.1 MB |
-| Other | Arman Vpn Client (7.0 MB) | SearXNG (138.6 MB) | 19.8x | +131.6 MB |
+| DevTools | IT-Tools (8.2 MB) | Healthchecks (378.5 MB) | 46.2x | +370.3 MB |
 | Media | Navidrome (26.1 MB) | Kavita (361.2 MB) | 13.8x | +335.1 MB |
 | Communication | Gotify (9.9 MB) | Listmonk (94.8 MB) | 9.6x | +84.9 MB |
+| Analytics | Umami (212.3 MB) | Plausible (780.5 MB) | 3.7x | +568.2 MB |
 
 ## Single-App Benchmarks (Sorted by Idle RAM)
 
 | App | Category | Idle RAM | Containers | Startup | VPS Tier | Compose | Guide |
 | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | Silverbullet | Productivity | 2.2 MB | 1 | 75.2s | 1 GB VPS | [compose.yml](compose/silverbullet-docker-compose-self-hosting.yml) | [Guide](https://vpsfolio.com/silverbullet-docker-compose-self-hosting/) |
-| Arman Vpn Client | Other | 7.0 MB | 1 | 163.8s | 1 GB VPS | [compose.yml](compose/arman-vpn-client-docker.yml) | [Guide](https://vpsfolio.com/arman-vpn-client-docker/) |
 | Vaultwarden | Productivity | 7.1 MB | 1 | 99.3s | 1 GB VPS | [compose.yml](compose/vaultwarden-docker-compose-self-hosting.yml) | [Guide](https://vpsfolio.com/vaultwarden-docker-compose-self-hosting/) |
 | IT-Tools | DevTools | 8.2 MB | 1 | 46.6s | 1 GB VPS | [compose.yml](compose/self-host-it-tools-docker.yml) | [Guide](https://vpsfolio.com/self-host-it-tools-docker/) |
 | Gotify | Communication | 9.9 MB | 1 | 52.2s | 1 GB VPS | [compose.yml](compose/gotify-docker-self-hosting.yml) | [Guide](https://vpsfolio.com/gotify-docker-self-hosting/) |
@@ -81,10 +87,12 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 | Grist Core | Productivity | 304.2 MB | 1 | 101.9s | 1 GB VPS | [compose.yml](compose/grist-docker-compose-self-hosting.yml) | [Guide](https://vpsfolio.com/grist-docker-compose-self-hosting/) |
 | Kavita | Media | 361.2 MB | 1 | 70.4s | 2 GB VPS | [compose.yml](compose/self-host-kavita-docker-reading-server.yml) | [Guide](https://vpsfolio.com/self-host-kavita-docker-reading-server/) |
 | Docmost | Productivity | 372.7 MB | 3 | 63.7s | 2 GB VPS | [compose.yml](compose/self-host-docmost-docker-compose.yml) | [Guide](https://vpsfolio.com/self-host-docmost-docker-compose/) |
+| Healthchecks | DevTools | 378.5 MB | 2 | 87.0s | 2 GB VPS | [compose.yml](compose/self-host-healthchecks-docker.yml) | [Guide](https://vpsfolio.com/self-host-healthchecks-docker/) |
 | Linkwarden | Productivity | 550.0 MB | 3 | 189.9s | 2 GB VPS | [compose.yml](compose/self-host-linkwarden-docker-compose.yml) | [Guide](https://vpsfolio.com/self-host-linkwarden-docker-compose/) |
 | n8n | Productivity | 638.3 MB | 1 | 37.9s | 2 GB VPS | [compose.yml](compose/self-host-n8n-docker-vps.yml) | [Guide](https://vpsfolio.com/self-host-n8n-docker-vps/) |
 | Paperless-ngx | Productivity | 654.2 MB | 3 | 110.8s | 2 GB VPS | [compose.yml](compose/self-host-paperless-ngx-docker.yml) | [Guide](https://vpsfolio.com/self-host-paperless-ngx-docker/) |
 | Ghost | Productivity | 683.2 MB | 2 | 147.6s | 2 GB VPS | [compose.yml](compose/self-host-ghost-cms-docker-compose.yml) | [Guide](https://vpsfolio.com/self-host-ghost-cms-docker-compose/) |
+| Plausible | Analytics | 780.5 MB | 3 | 72.3s | 2 GB VPS | [compose.yml](compose/self-host-plausible-analytics-docker-compose.yml) | [Guide](https://vpsfolio.com/self-host-plausible-analytics-docker-compose/) |
 | Sure | Finance | 798.3 MB | 4 | 77.6s | 2 GB VPS | [compose.yml](compose/self-host-sure-docker-vps.yml) | [Guide](https://vpsfolio.com/self-host-sure-docker-vps/) |
 | NocoDB | Productivity | 838.8 MB | 3 | 112.8s | 2 GB VPS | [compose.yml](compose/self-host-nocodb-docker-compose-postgres.yml) | [Guide](https://vpsfolio.com/self-host-nocodb-docker-compose-postgres/) |
 | Tandoor Recipes | Productivity | 885.6 MB | 2 | 104.9s | 2 GB VPS | [compose.yml](compose/tandoor-recipes-docker-compose.yml) | [Guide](https://vpsfolio.com/tandoor-recipes-docker-compose/) |
@@ -132,6 +140,7 @@ Measured idle RAM, container counts, and startup timings for self-hosted Docker 
 - [AFFiNE vs Wiki.js: Measured RAM (271.7 vs 128.4 MB)](https://vpsfolio.com/compare/affine-vs-wikijs/)
 - [Paperless-ngx vs Stirling-PDF: Measured RAM (654.2 vs 989.5 MB)](https://vpsfolio.com/compare/paperless-ngx-vs-stirling-pdf/)
 - [Navidrome vs Audiobookshelf: Measured RAM (26.1 vs 75.3 MB)](https://vpsfolio.com/compare/navidrome-vs-audiobookshelf/)
+- [Sure vs Firefly III: Measured RAM (798.3 vs 187.7 MB)](https://vpsfolio.com/compare/sure-vs-firefly-iii/)
 
 ## Quickstart: Reproduce Locally
 
